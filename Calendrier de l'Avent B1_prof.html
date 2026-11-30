@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l&#39;Avent B1_prof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE: chaleureux mais pro, pour des adultes — une fête, pas une garderie
+   IDEA: un vrai calendrier de l'Avent en carton, 24 petites portes à ouvrir chaque matin
+   PICTURE: la grille de portes elle-même, sur fond bordeaux, portes moutarde et olive
+   COLOUR and TYPE: charte Olala francés — bordeaux, moutarde de Dijon, olive ; Lora + Poppins
+   LAYOUT: titre sobre, grille pleine largeur, fiche du jour en panneau superposé */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ee,#1c0f12);--ink:light-dark(#2a1418,#f6ece4);--muted:light-dark(#6d5a5c,#c9b5b0);
+--bord:#7b1e2e;--bord2:light-dark(#7b1e2e,#4a121c);--mou:#d4a72c;--oli:#6b7b2f;--card:light-dark(#fff,#2a171b);--line:light-dark(#ead9c9,#45282d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.top{display:flex;align-items:center;gap:14px;padding:18px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--bord)}
+:root[data-theme=dark] .brand,.brand{color:light-dark(var(--bord),#f0c9cf)}
+.brand small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.tag{margin-left:auto;font-size:14px;color:var(--muted)}
+.hero{padding:8px max(5vw,16px) 22px;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,50px);color:light-dark(var(--bord),#f6ece4)}
+.hero p{max-width:62ch;margin:10px 0 0;color:var(--muted)}
+.board{position:relative;overflow:hidden;background:var(--bord2);padding:0 max(5vw,16px) clamp(28px,4vw,56px);
+background-image:radial-gradient(ellipse at 50% 0,#a8324a 0,transparent 60%),radial-gradient(circle at 12% 20%,#ffffff12 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#ffffff0e 0 2px,transparent 3px);background-size:100% 100%,90px 90px,130px 130px}
+.garland{position:relative;height:96px;margin:0 calc(-1*max(5vw,16px)) 6px;z-index:2}
+.garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+.grid{position:relative;z-index:2;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);padding-top:14px}
+.door{position:relative;aspect-ratio:1/1.05;border:0;border-radius:8px;cursor:pointer;font:inherit;padding:0;perspective:700px;background:#2b0a10;box-shadow:inset 0 4px 12px #000a}
+.door:nth-child(5n+2),.door:nth-child(7n+4){aspect-ratio:1/1.25}
+.flap{--rib:#f4e6c4;position:absolute;inset:0;border-radius:8px;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(90deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),linear-gradient(0deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),linear-gradient(160deg,#e9c257,var(--mou));
+color:#3a2006;transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.3,1);box-shadow:inset 0 -5px 0 #0002,inset 0 2px 0 #fff5,0 4px 10px #0005}
+.door:nth-child(3n+2) .flap{--rib:#d4a72c;background:linear-gradient(90deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),linear-gradient(0deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),linear-gradient(160deg,#8fa045,var(--oli))}
+.door:nth-child(4n+3) .flap{--rib:#7b1e2e;background:linear-gradient(90deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),linear-gradient(0deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),repeating-linear-gradient(45deg,#fbf3e3 0 10px,#f1e2c6 10px 20px)}
+.door:nth-child(6n+5) .flap{--rib:#d4a72c;background:linear-gradient(90deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),linear-gradient(0deg,transparent calc(50% - 7px),var(--rib) calc(50% - 7px) calc(50% + 7px),transparent calc(50% + 7px)),radial-gradient(circle,#ffffff2a 2px,transparent 3px) 0 0/16px 16px,linear-gradient(160deg,#a83045,#7b1e2e)}
+.bow{position:absolute;top:-12px;left:50%;width:42px;height:22px;transform:translateX(-50%);z-index:2}
+.tag-n{position:relative;z-index:1;width:clamp(44px,6.5vw,64px);height:clamp(44px,6.5vw,64px);border-radius:50%;background:#fffaf0;color:var(--bord);display:grid;place-items:center;box-shadow:0 2px 6px #0004,inset 0 0 0 3px #fffaf0,inset 0 0 0 4px #d4a72c}
+.num{font-family:Lora,serif;font-weight:700;font-size:clamp(22px,3.2vw,34px);line-height:1}
+.lbl{position:absolute;bottom:6px;left:0;right:0;font-size:11px;text-align:center;font-weight:600;letter-spacing:.01em}
+.lbl span{background:#fffaf0e6;color:var(--bord);padding:1px 7px;border-radius:99px}
+.inside{position:absolute;inset:0;display:grid;place-items:center;color:#f6d98a;font-size:13px;padding:8px;text-align:center;font-family:Lora,serif;font-style:italic}
+.door.open .flap{transform:rotateY(-80deg)}
+.door.open .bow{opacity:0;transition:opacity .3s}
+.door.locked{cursor:not-allowed}.door.locked .flap{filter:saturate(.8) brightness(.92)}
+.door:not(.locked):hover .flap{transform:rotateY(-12deg)}
+.door.open:hover .flap{transform:rotateY(-80deg)}
+.door:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.door.today .flap{box-shadow:0 0 0 3px #fff,0 0 24px 4px #f6d98a,0 6px 18px #0006;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 3px #fff,0 0 34px 10px #f6d98a,0 6px 18px #0006}}
+.hero{position:relative}
+.baubles{position:absolute;right:max(5vw,16px);top:-18px;width:190px;height:150px}
+@media(max-width:700px){.baubles{display:none}}
+.foot{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 40px;color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.legend{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+/* panneau */
+.sheet{position:fixed;inset:0;background:#1a070bcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.sheet.on{display:flex}
+.card{background:var(--card);color:var(--ink);border-radius:14px;max-width:640px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px #0007}
+.card header{background:var(--bord);color:#fff;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.card header .num{font-size:44px;color:var(--mou)}
+.card header h2{font-size:24px}
+.card header small{display:block;font-size:13px;opacity:.8}
+.x{margin-left:auto;background:#ffffff22;border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.body{padding:18px 22px 22px}
+.body p{margin:0 0 12px}
+.box{border:2px solid var(--mou);border-radius:10px;padding:10px 14px;margin:0 0 12px;background:light-dark(#fdf6e1,#33261a)}
+.box ul{margin:0;padding-left:18px}
+.task{font-weight:600;color:light-dark(var(--bord),#f0c9cf);margin-top:14px}
+.task::before{content:"À toi ! ";font-family:Lora,serif}
+.reveal{margin-top:14px;border:0;background:var(--oli);color:#fff;font:600 15px Poppins,sans-serif;padding:11px 18px;border-radius:99px;cursor:pointer;min-height:44px}
+.ans{display:none;margin-top:12px;border-left:4px solid var(--oli);background:light-dark(#f1f4e4,#252b17);padding:10px 14px;border-radius:0 10px 10px 0}
+.ans.on{display:block}
+.ans mark{background:none;color:light-dark(var(--oli),#c6d77e);font-weight:600}
+.ex{font-style:italic;color:var(--muted)}
+.locked-msg{padding:26px 22px;text-align:center}
+@media(max-width:820px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{display:none}.card header h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.flap{transition:none}.bulb,.snow,.door.today .flap{animation:none}.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">
+    <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><circle cx="17" cy="8" r="4.5" fill="#7b1e2e"/><rect x="13.2" y="15" width="7.6" height="23" rx="3.8" fill="#7b1e2e"/><path d="M8 3a12 12 0 0 0 0 10M26 3a12 12 0 0 1 0 10M3 0a18 18 0 0 0 0 16M31 0a18 18 0 0 1 0 16" stroke="#d4a72c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span>Olala francés<small>escuela francesa online</small></span>
+  </div>
+  <span class="tag">Niveau B1 · Décembre</span>
+</div>
+<section class="hero">
+  <svg class="baubles" viewBox="0 0 190 150" aria-hidden="true"><defs><radialGradient id="g1" cx=".35" cy=".35"><stop offset="0" stop-color="#e05a70"/><stop offset="1" stop-color="#7b1e2e"/></radialGradient><radialGradient id="g2" cx=".35" cy=".35"><stop offset="0" stop-color="#f6d98a"/><stop offset="1" stop-color="#b8891a"/></radialGradient><radialGradient id="g3" cx=".35" cy=".35"><stop offset="0" stop-color="#b3c46a"/><stop offset="1" stop-color="#55631f"/></radialGradient></defs>
+  <g stroke="#b8891a" stroke-width="1.5"><line x1="40" y1="0" x2="40" y2="70"/><line x1="100" y1="0" x2="100" y2="38"/><line x1="155" y1="0" x2="155" y2="88"/></g>
+  <g fill="#d4a72c"><rect x="34" y="66" width="12" height="8" rx="2"/><rect x="94" y="34" width="12" height="8" rx="2"/><rect x="149" y="84" width="12" height="8" rx="2"/></g>
+  <circle cx="40" cy="94" r="22" fill="url(#g1)"/><circle cx="100" cy="60" r="20" fill="url(#g2)"/><circle cx="155" cy="114" r="24" fill="url(#g3)"/>
+  <g fill="none" stroke="#fff8" stroke-width="2"><path d="M22 90q18 8 36 0"/><path d="M84 58q16 7 32 0"/><path d="M135 110q20 8 40 0"/></g>
+  <g fill="#fff"><circle cx="32" cy="86" r="4" opacity=".6"/><circle cx="93" cy="53" r="4" opacity=".6"/><circle cx="146" cy="105" r="4" opacity=".6"/></g></svg>
+  <h1>Le calendrier de l'Avent du B1</h1>
+  <p>Chaque jour jusqu'à Noël, une porte s'ouvre : une expression, un point de grammaire, un peu de culture ou un entraînement au DELF B1. Dix minutes par jour, et tu arrives aux fêtes en pleine forme.</p>
+</section>
+<section class="board"><div class="snow" id="snow"></div><div class="garland" id="garland"></div><div class="grid" id="grid"></div></section>
+<div class="foot">
+  <div class="legend" id="legend"></div>
+  <span>Prof : Cécilia Dabeau · <span id="count"></span></span>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="card" id="card"></div></div>
+
+<script>
+{
+const D=[
+{d:1,t:"Expression",h:"Être aux anges",b:`<p>On dit qu'on est <b>aux anges</b> quand on est extrêmement heureux, comblé.</p><p class="ex">« J'étais aux anges quand j'ai appris que j'avais réussi mon examen. »</p>`,k:"Écris une phrase sur un moment où tu étais aux anges. Utilise le passé composé et l'imparfait."},
+{d:2,t:"Culture",h:"D'où vient le calendrier de l'Avent ?",b:`<p><b>Vrai ou faux ?</b> La tradition du calendrier de l'Avent est née en Allemagne.</p>`,a:`<mark>Vrai.</mark> Elle apparaît en Allemagne au XIX<sup>e</sup> siècle : au début, on comptait les jours avec des traits de craie ou des images. Les calendriers avec des chocolats sont arrivés bien plus tard.`},
+{d:3,t:"Grammaire",h:"Il faut que + subjonctif",b:`<p>Après <b>il faut que</b>, le verbe se met au subjonctif.</p><div class="box"><ul><li>Avant Noël, il faut que je … (faire) mes courses.</li><li>Il faut que nous … (choisir) un sapin.</li><li>Il faut que tu … (aller) chercher les cadeaux.</li><li>Il faut qu'ils … (prendre) le train le 23.</li></ul></div>`,k:"Complète les phrases.",a:`fasse · choisissions · ailles · prennent`},
+{d:4,t:"Vocabulaire",h:"Les fêtes de fin d'année",b:`<div class="box"><ul><li><b>le réveillon</b> : le grand repas du soir du 24 ou du 31 décembre</li><li><b>la bûche de Noël</b> : le gâteau roulé en forme de bûche</li><li><b>la crèche</b> : la représentation de la naissance de Jésus</li><li><b>les guirlandes</b> : les décorations qu'on accroche au sapin ou aux fenêtres</li><li><b>les étrennes</b> : un cadeau, souvent de l'argent, offert pour la nouvelle année</li></ul></div>`,k:"Lesquelles de ces traditions existent chez toi ? Écris 3 phrases pour comparer avec ton pays."},
+{d:5,t:"DELF B1",h:"Production écrite : le forum",b:`<p>Sur un forum, une internaute demande :</p><p class="ex">« Pour les fêtes, vous préférez rester en famille ou partir entre amis ? Pourquoi ? »</p>`,k:"Réponds-lui en donnant ton opinion et des exemples précis (160 mots minimum, comme au DELF B1)."},
+{d:6,t:"Culture",h:"La Saint-Nicolas",b:`<p>Le 6 décembre, dans le nord-est de la France (Lorraine, Alsace) et en Belgique, on fête saint Nicolas. Il apporte des friandises aux enfants sages. Il est accompagné du <b>Père Fouettard</b>, qui fait peur aux enfants désobéissants.</p>`,k:"Existe-t-il un personnage qui apporte des cadeaux aux enfants dans ton pays ? Présente-le en 4 ou 5 phrases."},
+{d:7,t:"Grammaire",h:"Le pronom relatif « dont »",b:`<p><b>Dont</b> remplace un complément introduit par <b>de</b> (avoir besoin de, parler de, rêver de…).</p><div class="box"><ul><li>C'est un cadeau. J'avais besoin de ce cadeau.</li><li>C'est le film. Tout le monde parle de ce film.</li><li>Voici la maison. Je rêvais de cette maison.</li></ul></div>`,k:"Relie les deux phrases avec « dont ».",a:`C'est un cadeau <mark>dont</mark> j'avais besoin.<br>C'est le film <mark>dont</mark> tout le monde parle.<br>Voici la maison <mark>dont</mark> je rêvais.`},
+{d:8,t:"Culture",h:"La Fête des Lumières à Lyon",b:`<p><b>Vrai ou faux ?</b> Autour du 8 décembre, beaucoup de Lyonnais posent des bougies sur le rebord de leurs fenêtres.</p>`,a:`<mark>Vrai.</mark> Ces petites bougies s'appellent des <b>lumignons</b>. La tradition remonte au 8 décembre 1852. Aujourd'hui, la ville organise aussi de grandes installations lumineuses qui attirent des visiteurs du monde entier.`},
+{d:9,t:"Expression",h:"Mettre les petits plats dans les grands",b:`<p>C'est préparer un repas avec beaucoup de soin pour recevoir ses invités.</p><p class="ex">« Pour le réveillon, ma grand-mère met toujours les petits plats dans les grands. »</p>`,k:"Raconte un repas pour lequel quelqu'un a mis les petits plats dans les grands."},
+{d:10,t:"Défi oral",h:"DELF B1 : le monologue suivi",b:`<p class="ex">« Présentez une fête importante dans votre pays. Comment la célèbre-t-on ? Qu'est-ce que vous aimez ou n'aimez pas dans cette fête ? »</p>`,k:"Enregistre-toi pendant 2 à 3 minutes. Pense à introduire, organiser tes idées (d'abord, ensuite, enfin) et conclure."},
+{d:11,t:"Grammaire",h:"Le conditionnel pour rêver",b:`<p>Si + imparfait → conditionnel présent.</p><div class="box"><ul><li>Si j'avais une semaine de vacances, je … (partir) à la montagne.</li><li>Si nous avions le temps, nous … (aimer) voir la neige.</li><li>Si tu venais, on … (faire) une raclette.</li></ul></div>`,k:"Complète, puis écris 2 phrases sur tes vacances idéales.",a:`partirais · aimerions · ferait`},
+{d:12,t:"Vocabulaire",h:"Donner son opinion",b:`<div class="box"><ul><li>À mon avis, … / Selon moi, …</li><li>Il me semble que … (+ indicatif)</li><li>Je suis persuadé(e) que … (+ indicatif)</li><li>Je ne pense pas que … (+ subjonctif)</li></ul></div>`,k:"Les cadeaux de Noël sont-ils devenus trop commerciaux ? Donne ton avis en utilisant 3 de ces expressions."},
+{d:13,t:"Culture",h:"Les treize desserts",b:`<p><b>Vrai ou faux ?</b> En Provence, on sert traditionnellement treize desserts à la fin du repas de Noël.</p>`,a:`<mark>Vrai.</mark> On y trouve notamment des fruits secs, des dattes, du nougat blanc et noir et la pompe à l'huile, une sorte de brioche.`},
+{d:14,t:"Grammaire",h:"Le gérondif",b:`<p>Le gérondif (<b>en + participe présent</b>) exprime deux actions simultanées faites par le même sujet.</p><div class="box"><ul><li>Je chante pendant que je décore le sapin.</li><li>Il s'est brûlé quand il a sorti la dinde du four.</li><li>Elle écoute de la musique pendant qu'elle emballe les cadeaux.</li></ul></div>`,k:"Transforme les phrases avec un gérondif.",a:`Je chante <mark>en décorant</mark> le sapin.<br>Il s'est brûlé <mark>en sortant</mark> la dinde du four.<br>Elle écoute de la musique <mark>en emballant</mark> les cadeaux.`},
+{d:15,t:"DELF B1",h:"Compréhension écrite",b:`<div class="box"><p>Chaque année, le marché de Noël de Strasbourg attire des visiteurs venus de toute l'Europe. Créé en 1570, il est l'un des plus anciens du continent. On y vient pour flâner entre les chalets, goûter le vin chaud et les bredeles, de petits biscuits alsaciens, et acheter des décorations artisanales. Mais son succès a un prix : certains habitants se plaignent de la foule et des embouteillages.</p></div><ol><li>Depuis quand ce marché existe-t-il ?</li><li>Que peut-on y faire ? Cite deux activités.</li><li>Quel est l'inconvénient mentionné ?</li></ol>`,k:"Réponds aux questions avec tes propres mots.",a:`1. Depuis 1570.<br>2. Flâner entre les chalets, goûter le vin chaud ou les bredeles, acheter des décorations artisanales.<br>3. La foule et les embouteillages dérangent certains habitants.`},
+{d:16,t:"Expression",h:"Ce n'est pas la mer à boire",b:`<p>Se dit d'une chose qui n'est pas si difficile qu'on le croit.</p><p class="ex">« Préparer un repas pour huit personnes ? Ce n'est pas la mer à boire ! »</p>`,k:"Pense à une chose qui te faisait peur en français et qui, finalement, n'était pas la mer à boire. Écris 3 phrases."},
+{d:17,t:"Grammaire",h:"Le plus-que-parfait",b:`<p>Il exprime une action passée qui a eu lieu <b>avant</b> une autre action passée.</p><div class="box"><ul><li>Quand je suis arrivé, ils … déjà … (ouvrir) les cadeaux.</li><li>Elle était fatiguée parce qu'elle … (travailler) toute la journée.</li><li>Nous … (ne jamais voir) autant de neige avant cet hiver-là.</li></ul></div>`,k:"Complète avec le plus-que-parfait.",a:`avaient déjà ouvert · avait travaillé · n'avions jamais vu`},
+{d:18,t:"Culture",h:"La bûche de Noël",b:`<p><b>Vrai ou faux ?</b> Le gâteau appelé « bûche de Noël » rappelle une ancienne tradition : on brûlait une grosse bûche dans la cheminée pendant la période de Noël.</p>`,a:`<mark>Vrai.</mark> Quand les grandes cheminées ont disparu des maisons, la vraie bûche a été remplacée par un gâteau qui en a la forme.`},
+{d:19,t:"Défi oral",h:"DELF B1 : l'exercice en interaction",b:`<p class="ex">« Ton ami(e) veut offrir des cadeaux très chers à toute sa famille, alors qu'il/elle a peu d'argent. Tu essaies de le/la convaincre de faire autrement. »</p>`,k:"Joue la scène avec un(e) camarade ou à voix haute : propose des solutions, réagis à ses arguments, reste poli(e)."},
+{d:20,t:"Grammaire",h:"Le discours rapporté au passé",b:`<div class="box"><ul><li>Ma mère m'a dit : « Je prépare la dinde. »</li><li>Il m'a demandé : « Tu viens au réveillon ? »</li><li>Ils nous ont expliqué : « Nous partirons le 26. »</li></ul></div>`,k:"Rapporte ces paroles au discours indirect.",a:`Ma mère m'a dit qu'elle <mark>préparait</mark> la dinde.<br>Il m'a demandé <mark>si je venais</mark> au réveillon.<br>Ils nous ont expliqué qu'ils <mark>partiraient</mark> le 26.`},
+{d:21,t:"Vocabulaire",h:"L'hiver arrive",b:`<p>Autour du 21 décembre, c'est le solstice d'hiver : la journée la plus courte de l'année dans l'hémisphère nord.</p><div class="box"><ul><li><b>il gèle</b> : la température descend sous zéro</li><li><b>le verglas</b> : une fine couche de glace sur la route</li><li><b>les flocons</b> : les petits morceaux de neige qui tombent</li><li><b>grelotter</b> : trembler de froid</li><li><b>être emmitouflé(e)</b> : être bien couvert, avec écharpe et bonnet</li></ul></div>`,k:"Décris un jour d'hiver typique chez toi en 5 phrases, avec au moins 3 de ces mots."},
+{d:22,t:"Grammaire",h:"Cause et conséquence",b:`<div class="box"><ul><li><b>Cause</b> : parce que, puisque, grâce à, à cause de</li><li><b>Conséquence</b> : donc, c'est pourquoi, si bien que</li></ul></div><div class="box"><ul><li>Il a neigé toute la nuit, … les routes sont fermées.</li><li>… la neige, le train a deux heures de retard.</li><li>… ton aide, le repas était prêt à temps.</li></ul></div>`,k:"Complète avec un connecteur qui convient.",a:`1. <mark>donc</mark> / <mark>c'est pourquoi</mark> / <mark>si bien que</mark><br>2. <mark>À cause de</mark><br>3. <mark>Grâce à</mark>`},
+{d:23,t:"DELF B1",h:"Production écrite : le courriel",b:`<p class="ex">« Des amis français t'ont invité(e) à leur réveillon, mais tu ne peux pas y aller. »</p>`,k:"Écris-leur un courriel (160 mots minimum) : remercie-les, excuse-toi, explique pourquoi tu ne peux pas venir et propose de les voir une autre fois."},
+{d:24,t:"Joyeux Noël",h:"Mes vœux pour l'année prochaine",b:`<p>En France, le grand repas de Noël a souvent lieu le soir du 24 décembre : c'est le <b>réveillon</b>. Pour souhaiter de bonnes fêtes, on dit « Joyeux Noël ! », « Joyeuses fêtes ! » et, à partir du 1<sup>er</sup> janvier, « Bonne année ! » et « Meilleurs vœux ! ».</p><p class="ex">« L'année prochaine, je lirai un roman en français et je passerai le DELF B1. »</p>`,k:"Écris 5 bonnes résolutions au futur simple. Joyeux Noël et bravo pour ces 24 jours !"}
+];
+const order=[7,15,2,21,11,18,4,24,9,13,1,20,16,6,23,10,3,14,19,8,22,12,5,17];
+const prof=location.hash==="#prof";
+const now=new Date();
+const avail=d=>{if(prof)return true;const y=now.getFullYear(),m=now.getMonth();if(m<11)return false;return now>=new Date(y,11,d)};
+let seen=[];try{seen=JSON.parse(localStorage.getItem("avent-b1")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("avent-b1",JSON.stringify(seen))}catch(e){}};
+const grid=document.getElementById("grid"),sheet=document.getElementById("sheet"),card=document.getElementById("card");
+const render=()=>{
+  grid.innerHTML=order.map(n=>{const x=D[n-1],ok=avail(n),o=seen.includes(n),td=now.getMonth()===11&&now.getDate()===n;
+  return `<button class="door${ok?"":" locked"}${o?" open":""}${td?" today":""}" data-d="${n}" aria-label="Porte ${n}${ok?"":", pas encore ouverte"}"><span class="inside">${x.t}</span><span class="flap"><svg class="bow" viewBox="0 0 42 22" aria-hidden="true"><path d="M21 12C12 0 2 2 4 10s12 4 17 2zM21 12C30 0 40 2 38 10s-12 4-17 2z" fill="#7b1e2e" stroke="#4a121c" stroke-width="1"/><circle cx="21" cy="12" r="4" fill="#a83045"/></svg><span class="tag-n"><span class="num">${n}</span></span><span class="lbl"><span>${ok?x.t:"Le "+n+" déc."}</span></span></span></button>`}).join("");
+  document.getElementById("count").textContent=`${seen.length} porte${seen.length>1?"s":""} ouverte${seen.length>1?"s":""} sur 24`;
+};
+const types=[...new Set(D.map(x=>x.t))];
+document.getElementById("legend").innerHTML=types.map(t=>`<span class="chip">${t}</span>`).join("");
+let last=null;
+const open=n=>{
+  const x=D[n-1];last=document.activeElement;
+  if(!avail(n)){card.innerHTML=`<header><span class="num">${n}</span><div><h2 id="ct">Patience !</h2></div><button class="x" aria-label="Fermer">×</button></header><div class="locked-msg">Cette porte s'ouvrira le ${n} décembre. Reviens ce jour-là !</div>`}
+  else{
+    if(!seen.includes(n)){seen.push(n);save()}
+    card.innerHTML=`<header><span class="num">${n}</span><div><small>${x.t}</small><h2 id="ct">${x.h}</h2></div><button class="x" aria-label="Fermer">×</button></header><div class="body">${x.b}${x.k?`<p class="task">${x.k}</p>`:""}${x.a?`<button class="reveal">Voir la correction</button><div class="ans">${x.a}</div>`:""}</div>`;
+    render();
+  }
+  sheet.classList.add("on");card.querySelector(".x").focus();
+};
+const close=()=>{sheet.classList.remove("on");if(last)last.focus()};
+grid.addEventListener("click",e=>{const b=e.target.closest(".door");if(b)open(+b.dataset.d)});
+sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".x"))close();const r=e.target.closest(".reveal");if(r){r.nextElementSibling.classList.toggle("on");r.textContent=r.nextElementSibling.classList.contains("on")?"Masquer la correction":"Voir la correction"}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
+
+const gl=document.getElementById("garland");
+const cols=["#f6d98a","#e05a70","#b3c46a","#fffaf0","#d4a72c"];
+const drawG=()=>{const W=gl.clientWidth,H=gl.clientHeight,sw=Math.max(140,Math.min(240,W/5)),n=Math.max(2,Math.round(W/sw)),w=W/n;let p=`M0 8`,leaves="",bulbs="";
+for(let i=0;i<n;i++){const x0=i*w,x1=x0+w;p+=` Q${x0+w/2} ${H-10} ${x1} 8`;
+for(let k=0;k<=12;k++){const t=k/12,x=(1-t)**2*x0+2*(1-t)*t*(x0+w/2)+t*t*x1,y=(1-t)**2*8+2*(1-t)*t*(H-10)+t*t*8;
+leaves+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="14" ry="7" fill="${k%2?"#3d5a1e":"#4f6b24"}" transform="rotate(${(k*37)%80-40} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+if(k%3===1){const c=cols[(i*4+k)%cols.length];bulbs+=`<g class="bulb" style="animation-delay:${((i*5+k)%7)*0.3}s"><rect x="${(x-3).toFixed(1)}" y="${(y+4).toFixed(1)}" width="6" height="5" rx="1" fill="#6b5a2a"/><ellipse cx="${x.toFixed(1)}" cy="${(y+15).toFixed(1)}" rx="6" ry="9" fill="${c}"/><ellipse cx="${x.toFixed(1)}" cy="${(y+15).toFixed(1)}" rx="14" ry="16" fill="${c}" opacity=".18"/></g>`}}}
+let bowsG="";for(let i=0;i<=n;i++){const x=i*w;bowsG+=`<g transform="translate(${x.toFixed(1)} 6)"><path d="M0 4C-10 -8 -20 -4 -18 4s12 3 18 0zM0 4C10 -8 20 -4 18 4s-12 3 -18 0z" fill="#a83045"/><path d="M0 4l-6 16M0 4l6 16" stroke="#a83045" stroke-width="4"/><circle cy="4" r="4" fill="#d4a72c"/></g>`}
+gl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${p}" fill="none" stroke="#2f4716" stroke-width="10"/>${leaves}${bulbs}${bowsG}</svg>`};
+const roG=new ResizeObserver(drawG);roG.observe(gl);
+document.getElementById("snow").innerHTML=Array.from({length:40},(_,i)=>{const s=2+(i*7)%5;return `<i style="left:${(i*37)%100}%;width:${s}px;height:${s}px;animation-duration:${8+(i*13)%10}s;animation-delay:-${(i*3)%14}s"></i>`}).join("");
+render();
+}
+</script>
+</body>
+</html>
