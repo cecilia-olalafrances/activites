@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>calendrier-avent_A1</title>
+<title>Calendrier de l’Avent A1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,7 @@ h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(38px,6vw,64px);l
 .meter{width:140px;height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffe08a);width:0;transition:width .4s}
 .tog{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+[hidden]{display:none!important}
 .tog input{width:20px;height:20px;accent-color:var(--gold)}
 main{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 100px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(104px,15vw,158px);grid-auto-flow:dense;gap:16px}
@@ -95,7 +96,7 @@ dialog::backdrop{background:rgba(5,12,30,.7)}
   <p class="sub">Un petit défi de français A1 chaque jour de décembre. Ouvrez la porte du jour, répondez et relevez le défi !</p>
   <div class="bar">
     <div class="prog"><span id="count">0 / 24 portes ouvertes</span><div class="meter"><i id="meter"></i></div></div>
-    <label class="tog"><input type="checkbox" id="prof"> Mode professeur (tout ouvrir)</label>
+    <label class="tog" id="profBox" hidden><input type="checkbox" id="prof"> Mode professeur (tout ouvrir)</label>
   </div>
 </header>
 <main>
@@ -261,7 +262,10 @@ function openDay(d){
 grid.addEventListener("click",e=>{const b=e.target.closest(".door");if(b&&!b.disabled)openDay(+b.dataset.d)});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 prof.addEventListener("change",render);
-render();
+const profBox=document.getElementById("profBox");
+const checkHash=()=>{const on=location.hash==="#prof";profBox.hidden=!on;prof.checked=on;render()};
+addEventListener("hashchange",checkHash);
+checkHash();
 /* guirlande */
 const g=document.getElementById("garland"),bc=["#ff4d5e","#f2b632","#3ddc84","#5aa9ff"];let s="";
 for(let i=0;i<12;i++){const x=i*100;s+=`<path d="M${x} 8 Q${x+50} 52 ${x+100} 8" fill="none" stroke="#123a24" stroke-width="3"/>`;
