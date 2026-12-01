@@ -264,6 +264,7 @@ h1{font:700 clamp(34px,5vw,54px)/1.05 Lora,Georgia,serif;letter-spacing:-.02em;m
   <span id="count"></span>
   <div class="bar"><span id="barv" style="width:0"></span></div>
   <span id="xmas"></span>
+  <button class="chip" id="sndtest">Tester le son</button>
   <button class="chip" id="profchip" hidden>Mode prof : tout est ouvert · désactiver</button>
 </section>
 
@@ -395,12 +396,23 @@ const isOpen=d=>prof||Date.now()>=dayDate(d).getTime();
 const dateLabel=d=>`${JOURS[dayDate(d).getDay()]} ${d===1?'1er':d} décembre`;
 
 /* ---------- voix ---------- */
-let frVoice=null;
-const hasTTS='speechSynthesis' in window;
-const pickVoice=()=>{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr[-_]FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null};
-if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-const say=(t,rate=.85)=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate;speechSynthesis.speak(u)};
-const speakSeq=(arr,rate)=>{if(!hasTTS){toast("La voix n'est pas disponible sur ce navigateur.");return}speechSynthesis.cancel();arr.forEach(t=>say(t,rate))};
+let frVoice=null,useVoice=true,gen=0;
+const hasTTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+const pickVoice=()=>{if(!hasTTS)return;const rank=x=>(/^fr[-_]FR/i.test(x.lang)?0:2)+(x.localService?0:1);
+  frVoice=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang)).sort((a,b)=>rank(a)-rank(b))[0]||null};
+if(hasTTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){speechSynthesis.onvoiceschanged=pickVoice}}
+const mkU=(t,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(useVoice&&frVoice)u.voice=frVoice;u.rate=rate||.85;u.volume=1;return u};
+const speakSeq=(arr,rate)=>{
+  if(!hasTTS){toast("La voix n'est pas disponible sur ce navigateur. Essayez Chrome ou Safari.");return}
+  if(!frVoice)pickVoice();
+  const ss=speechSynthesis,my=++gen;
+  const start=()=>{if(my!==gen)return;try{ss.resume()}catch(e){}
+    arr.forEach((t,i)=>{const u=mkU(t,rate);
+      if(i===0)u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;
+        if(useVoice&&frVoice){useVoice=false;speakSeq(arr,rate)}else toast("Le son ne fonctionne pas sur ce navigateur. Essayez Chrome ou Safari.")};
+      ss.speak(u)})};
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(start,150)}else start();
+};
 const speak=(t,rate)=>speakSeq([t],rate);
 
 function spellParts(w){
@@ -656,6 +668,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDay()});
 let mc=0,mt;
 $('#moon').onclick=()=>{mc++;clearTimeout(mt);mt=setTimeout(()=>mc=0,1500);if(mc>=3){mc=0;setProf(!prof)}};
 $('#profchip').onclick=()=>setProf(false);
+$('#sndtest').onclick=()=>{speak('Bonjour ! Le son fonctionne.');
+  setTimeout(()=>toast(frVoice?`Voix : ${frVoice.name}. Pas de son ? Montez le volume (sur iPhone, enlevez le mode silencieux).`:"Pas de voix française trouvée : la voix par défaut est utilisée. Montez le volume."),300)};
 function setProf(v){prof=v;S.prof=v;save();renderDoors();toast(v?'Mode prof : toutes les cases sont ouvertes.':'Mode prof désactivé.')}
 
 /* ---------- décor ---------- */
