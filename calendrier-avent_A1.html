@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l’Avent A1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, chaleureux, pour apprenants A1 — clair et simple
+   IDEA: un vrai calendrier de l'Avent en carton, 24 petites portes sous une guirlande, une nuit de neige
+   PICTURE: la grille de portes elle-même, sous une guirlande lumineuse, neige qui tombe, congères en bas
+   COLOUR and TYPE: nuit bleue #0f2350 (bleu Olala #2c5aa0), rouge #c8102e, vert sapin #1f6b43, or #f2b632 ; Mountains of Christmas + Nunito
+   LAYOUT: titre centré, guirlande pleine largeur, grille 6/4/3 colonnes, fenêtre d'activité en dialogue */
+:root{color-scheme:dark;--bg:#0f2350;--bg2:#0a1838;--ink:#f6f8ff;--soft:#c9d4f2;--red:#c8102e;--green:#1f6b43;--gold:#f2b632;--blue:#2c5aa0;--paper:#fffaf0;--paperInk:#1c2333}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60vh at 50% 0%,#1d3c7d 0%,var(--bg) 60%,var(--bg2) 100%) no-repeat,var(--bg2);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.garland{position:relative;z-index:2;height:90px;width:100%;display:block}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+header{position:relative;z-index:2;text-align:center;padding:0 max(5vw,16px) 8px}
+h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(38px,6vw,64px);line-height:1.05;margin:4px 0 6px;text-wrap:balance;color:#fff;text-shadow:0 2px 0 var(--red),0 0 24px rgba(242,182,50,.45)}
+.sub{margin:0 auto;max-width:620px;color:var(--soft);font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:16px 0 0;font-size:14px;color:var(--soft)}
+.prog{display:flex;align-items:center;gap:8px}
+.meter{width:140px;height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffe08a);width:0;transition:width .4s}
+.tog{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+[hidden]{display:none!important}
+.tog input{width:20px;height:20px;accent-color:var(--gold)}
+main{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 100px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(104px,15vw,158px);grid-auto-flow:dense;gap:16px}
+.door{position:relative;border:0;padding:0;border-radius:12px;cursor:pointer;font:inherit;color:#fff;background:var(--bgx);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -10px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.42);transition:transform .25s ease}
+.door.w2{grid-column:span 2}.door.big{grid-column:span 2;grid-row:span 2}
+.door:hover:not(:disabled),.door:focus-visible{transform:translateY(-4px) rotate(-1.5deg)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.rv,.rh{position:absolute;background:var(--rib);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.rv{top:0;bottom:0;left:calc(50% - 7px);width:14px;background:linear-gradient(90deg,var(--rib),var(--ribL) 50%,var(--rib))}
+.rh{left:0;right:0;top:calc(50% - 7px);height:14px;background:linear-gradient(180deg,var(--rib),var(--ribL) 50%,var(--rib))}
+.bow{position:absolute;left:50%;top:50%;width:clamp(54px,7vw,78px);transform:translate(-50%,-62%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.big .bow{width:clamp(84px,12vw,130px)}
+.num{position:absolute;top:9px;left:9px;z-index:2;font-family:"Mountains of Christmas",cursive;font-weight:700;font-size:clamp(22px,2.8vw,30px);line-height:1;color:#8a0c20;background:var(--paper);padding:6px 10px 5px 16px;border-radius:4px 10px 10px 4px;transform:rotate(-7deg);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.num::before{content:"";position:absolute;left:5px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--c)}
+.big .num{font-size:clamp(34px,4.6vw,48px)}
+.lock{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#fff;background:rgba(10,24,56,.72);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.lock svg{width:11px;height:11px}
+.door:disabled{cursor:not-allowed}
+.door:disabled .rv,.door:disabled .rh,.door:disabled .bow{opacity:.85}
+.door:disabled::after{content:"";position:absolute;inset:0;border-radius:12px;background:rgba(10,24,56,.2)}
+.door.today{box-shadow:0 0 0 3px var(--gold),0 0 26px rgba(242,182,50,.75),0 10px 20px rgba(0,0,0,.42);animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px #ffe08a,0 0 40px rgba(242,182,50,.95),0 10px 20px rgba(0,0,0,.42)}}
+.door.open{background:radial-gradient(rgba(44,90,160,.10) 1.5px,transparent 2px) 0 0/14px 14px,var(--paper);color:var(--paperInk);box-shadow:inset 0 0 0 2px var(--c),0 10px 20px rgba(0,0,0,.35)}
+.door.open .num{color:#fff;background:var(--c)}
+.door.open .num::before{background:var(--paper)}
+.opened{position:absolute;inset:38px 10px 10px;display:grid;place-items:center;align-content:center;gap:4px;text-align:center}
+.opened svg{width:clamp(22px,3vw,30px);height:auto}
+.opened em{font-style:normal;font-weight:800;font-size:clamp(12px,1.4vw,15px);line-height:1.2;color:var(--c2)}
+.big .opened em{font-size:clamp(15px,2vw,20px)}
+.drifts{position:fixed;left:0;right:0;bottom:0;height:64px;z-index:2;pointer-events:none;width:100%}
+.note{text-align:center;color:var(--soft);font-size:13px;margin-top:22px}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(620px,94vw);width:100%;background:var(--paper);color:var(--paperInk);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(5,12,30,.7)}
+.dh{background:var(--c,var(--red));color:#fff;padding:18px 22px 16px;position:relative}
+.dh .tag{font-size:13px;font-weight:700;opacity:.92}
+.dh h2{font-family:"Mountains of Christmas",cursive;font-size:34px;line-height:1.05;margin:4px 0 0}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:24px;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--gold)}
+.db{padding:18px 22px 22px;max-height:70vh;overflow:auto}
+.mot{display:flex;gap:10px;align-items:baseline;background:#fff1c9;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.mot span{font-size:13px;font-weight:700;color:#8a5a00;white-space:nowrap}
+.mot strong{font-size:18px}
+.txt{background:#eef3ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:6px;margin:0 0 14px;white-space:pre-line}
+.q{margin:0 0 16px}
+.q p{font-weight:800;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #cfd6e6;background:#fff;color:var(--paperInk);font:inherit;font-size:16px;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts button.ok{background:#e3f5ea;border-color:var(--green);color:#0f4a2b;font-weight:800}
+.opts button.ko{background:#fde8eb;border-color:var(--red);color:#8a0c20;text-decoration:line-through}
+.fb{margin:8px 0 0;font-size:15px;padding:8px 12px;border-radius:8px;background:#f2f4f8;display:none}
+.fb.show{display:block}
+.defi{margin-top:6px;border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;background:#fffdf6}
+.defi span{display:block;font-weight:800;color:#8a5a00;font-size:14px}
+.defi textarea{display:block;width:100%;min-height:110px;margin-top:10px;padding:10px 12px;border:2px solid #e3d3a4;border-radius:10px;font:inherit;font-size:16px;line-height:1.5;color:var(--paperInk);background:#fff;resize:vertical}
+.defi textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
+.wrow button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--green);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.wrow button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrow small{font-size:13px;color:#5b6475}
+.who{display:flex;align-items:center;gap:8px}
+.who input{width:160px;min-height:40px;padding:6px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:16px}
+.who input::placeholder{color:#c9d4f2}
+.who input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(100px,22vw,150px)}.door.w2.x6,.door.w2.x18{grid-column:span 1}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(96px,29vw,130px);gap:12px}.door.w2{grid-column:span 1}.lock span{display:none}.opened{inset:36px 6px 6px}.dh h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.bulb,.door.today{animation:none}.door{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="garland" id="garland" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<header>
+  <h1>Calendrier de l’Avent</h1>
+  <p class="sub">Un petit défi de français A1 chaque jour de décembre. Ouvrez la porte du jour, répondez et relevez le défi !</p>
+  <div class="bar">
+    <div class="prog"><span id="count">0 / 24 portes ouvertes</span><div class="meter"><i id="meter"></i></div></div>
+    <label class="who">Mon prénom : <input id="who" autocomplete="given-name" placeholder="ex. : Lucía"></label>
+    <label class="tog" id="profBox" hidden><input type="checkbox" id="prof"> Mode professeur (tout ouvrir)</label>
+  </div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="note">Une porte s’ouvre chaque jour à partir du 1er décembre. Olala francés · Programme A1</p>
+</main>
+<svg class="drifts" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 70 C150 30 260 40 380 68 S640 100 760 62 S1040 30 1200 64 V120 H0Z" fill="#dfe8fb"/>
+  <path d="M0 92 C200 66 330 80 470 96 S780 112 920 90 S1120 76 1200 92 V120 H0Z" fill="#fff"/>
+</svg>
+<dialog id="dlg" aria-labelledby="dtitle"></dialog>
+<script>
+{
+const D=[
+{d:1,th:"Thème 1 · Les bases",delf:"PO1",ti:"Les fêtes de fin d’année",mot:"le calendrier de l’Avent",qs:[
+ {q:"Noël, c’est le 25…",o:["novembre","décembre","janvier"],a:1,e:"Noël, c’est le 25 décembre."},
+ {q:"Le 1er janvier, on dit :",o:["Joyeux Noël !","Bon appétit !","Bonne année !"],a:2,e:"Le 1er janvier, on dit « Bonne année ! »."}],
+ defi:"Dites les 12 mois de l’année dans l’ordre, sans regarder !"},
+{d:2,th:"Thème 1 · Les bases",delf:"PO1",ti:"Épelez !",mot:"le sapin",qs:[
+ {q:"S – A – P – I – N : quel est le mot ?",o:["savon","sapin","lapin"],a:1,e:"S-A-P-I-N = sapin."},
+ {q:"Dans « Noël », la lettre ë s’appelle…",o:["e tréma","e accent grave","e accent aigu"],a:0,e:"ë = e tréma. Le tréma, ce sont les deux points sur la lettre."}],
+ defi:"Épelez votre prénom et votre nom de famille à voix haute."},
+{d:3,th:"Thème 1 · Les bases",delf:"PO1",ti:"Le, la, les",mot:"la bûche de Noël",qs:[
+ {q:"___ sapin",o:["la","le","les"],a:1,e:"Sapin est masculin : le sapin."},
+ {q:"___ bûche",o:["la","le","les"],a:0,e:"Bûche est féminin : la bûche."},
+ {q:"___ cadeaux",o:["le","la","les"],a:2,e:"Cadeaux est au pluriel : les cadeaux."}],
+ defi:"Trouvez 3 objets dans la pièce et dites-les avec un / une / des."},
+{d:4,th:"Thème 1 · Les bases",delf:"PO1",ti:"Les nombres",mot:"le chiffre",qs:[
+ {q:"Dans ce calendrier, il y a combien de portes ?",o:["quatorze","quarante","vingt-quatre"],a:2,e:"24 = vingt-quatre."},
+ {q:"25 s’écrit :",o:["vingt-cinq","vingt et cinq","cinq-vingt"],a:0,e:"25 = vingt-cinq. On dit « et » seulement avec 1 : vingt et un."}],
+ defi:"Comptez de 1 à 31 le plus vite possible."},
+{d:5,th:"Thème 2 · La présentation",delf:"PO1 · PE",ti:"Être ou avoir ?",mot:"le Père Noël",qs:[
+ {q:"Le Père Noël ___ une barbe blanche.",o:["est","a","ai"],a:1,e:"Avoir : il a une barbe blanche."},
+ {q:"Il ___ très gentil.",o:["a","es","est"],a:2,e:"Être : il est gentil."}],
+ defi:"Présentez-vous en 3 phrases : nom, âge, pays."},
+{d:6,th:"Thème 2 · La présentation",delf:"PO1",ti:"En, au, aux + pays",mot:"le marché de Noël",qs:[
+ {q:"Noël ___ France",o:["en","au","aux"],a:0,e:"France est féminin : en France."},
+ {q:"Noël ___ Canada",o:["en","au","aux"],a:1,e:"Canada est masculin : au Canada."},
+ {q:"Noël ___ États-Unis",o:["en","au","aux"],a:2,e:"États-Unis est pluriel : aux États-Unis."}],
+ defi:"Dites dans quel pays vous voulez passer Noël, et pourquoi."},
+{d:7,th:"Thème 2 · La présentation",delf:"PO1",ti:"La négation",mot:"la neige",qs:[
+ {q:"« Il neige. » À la forme négative :",o:["Il ne neige pas.","Il neige ne pas.","Il pas neige."],a:0,e:"Ne + verbe + pas : il ne neige pas."},
+ {q:"« J’aime le froid. » À la forme négative :",o:["Je ne aime pas le froid.","Je n’aime pas le froid.","Je n’aime le froid pas."],a:1,e:"Devant une voyelle, ne devient n’ : je n’aime pas."}],
+ defi:"Dites 2 choses que vous n’aimez pas en hiver."},
+{d:8,th:"Thème 3 · La famille",delf:"PO1 · PO2",ti:"Les possessifs",mot:"le cadeau",qs:[
+ {q:"J’offre un pull à ___ père.",o:["mon","ma","mes"],a:0,e:"Père est masculin : mon père."},
+ {q:"J’offre un livre à ___ mère.",o:["mon","ma","mes"],a:1,e:"Mère est féminin : ma mère."},
+ {q:"J’offre des chocolats à ___ parents.",o:["mon","ma","mes"],a:2,e:"Parents est pluriel : mes parents."}],
+ defi:"Quel cadeau offrez-vous à chaque personne de votre famille ?"},
+{d:9,th:"Thème 3 · La famille",delf:"PO2",ti:"Quel, quelle…",mot:"la chanson de Noël",qs:[
+ {q:"___ est ton cadeau préféré ?",o:["Quelle","Quel","Quels"],a:1,e:"Cadeau est masculin singulier : quel."},
+ {q:"___ chansons de Noël tu connais ?",o:["Quelles","Quel","Quelle"],a:0,e:"Chansons est féminin pluriel : quelles."}],
+ defi:"Posez 3 questions avec quel / quelle à votre voisin ou à votre professeur."},
+{d:10,th:"Thème 4 · La nourriture",delf:"PO3",ti:"Le repas de Noël",mot:"le foie gras",qs:[
+ {q:"Au repas de Noël, on mange ___ dinde.",o:["du","de la","des"],a:1,e:"Dinde est féminin : de la dinde."},
+ {q:"On mange ___ foie gras.",o:["du","de la","des"],a:0,e:"Foie gras est masculin : du foie gras."},
+ {q:"On mange ___ huîtres.",o:["du","de la","des"],a:2,e:"Huîtres est pluriel : des huîtres."}],
+ defi:"Qu’est-ce qu’on mange à Noël dans votre pays ? Utilisez du, de la, des."},
+{d:11,th:"Thème 4 · La nourriture",delf:"PO3",ti:"Au restaurant",mot:"le chocolat chaud",qs:[
+ {q:"Le serveur demande : « Et pour vous ? » Vous répondez :",o:["Tu veux un chocolat chaud.","Je voudrais un chocolat chaud, s’il vous plaît.","Je suis un chocolat chaud."],a:1,e:"Pour commander poliment : je voudrais…, s’il vous plaît."},
+ {q:"Pour payer, vous demandez :",o:["L’addition, s’il vous plaît.","La carte, merci.","Bon appétit !"],a:0,e:"L’addition = la note à payer."}],
+ defi:"Jouez la scène : vous commandez une boisson et un dessert de Noël."},
+{d:12,th:"Thème 5 · La mode",delf:"PO3",ti:"Il fait froid !",mot:"le bonnet",qs:[
+ {q:"Il fait très froid, je mets…",o:["des sandales","un maillot de bain","un bonnet"],a:2,e:"Quand il fait froid, on met un bonnet."},
+ {q:"Le pull coûte 29,90 €. On dit :",o:["vingt-neuf euros quatre-vingt-dix","vingt-neuf euros neuf-dix","vingt-neuf euros quatre-vingts-dix"],a:0,e:"90 = quatre-vingt-dix (sans s)."}],
+ defi:"Décrivez ce que vous portez aujourd’hui."},
+{d:13,th:"Thème 5 · La mode",delf:"PO3",ti:"Les adjectifs",mot:"l’écharpe",qs:[
+ {q:"Une écharpe ___ (blanc)",o:["blanc","blanche","blancs"],a:1,e:"Écharpe est féminin : blanche."},
+ {q:"Des chaussettes ___ (vert)",o:["vertes","verte","verts"],a:0,e:"Chaussettes est féminin pluriel : vertes."}],
+ defi:"Décrivez votre pull de Noël idéal avec 3 adjectifs."},
+{d:14,th:"Thème 5 · La mode",delf:"PO3",ti:"Le verbe devoir",mot:"la liste de cadeaux",qs:[
+ {q:"Pour Noël, je ___ acheter des cadeaux.",o:["dois","doit","devons"],a:0,e:"Je dois."},
+ {q:"Nous ___ décorer le sapin.",o:["doivent","devez","devons"],a:2,e:"Nous devons."}],
+ defi:"Dites 3 choses que vous devez faire avant les vacances."},
+{d:15,th:"Thème 6 · La description",delf:"PO1",ti:"Comparer",mot:"la guirlande",qs:[
+ {q:"Une guirlande de 5 m est ___ longue ___ une guirlande de 2 m.",o:["moins… que","plus… que","aussi… que"],a:1,e:"5 m > 2 m : plus longue que."},
+ {q:"Un lutin est ___ grand ___ le Père Noël.",o:["moins… que","plus… que","aussi… de"],a:0,e:"Les lutins sont petits : moins grand que."}],
+ defi:"Comparez deux personnes de votre famille (taille, âge, caractère)."},
+{d:16,th:"Thème 7 · Le quotidien",delf:"PO1",ti:"Le matin de Noël",mot:"le réveil",qs:[
+ {q:"Le 25 décembre, les enfants ___ lèvent tôt.",o:["se","s’","ses"],a:0,e:"Se lever : ils se lèvent."},
+ {q:"Il est 23 h 45. On dit aussi :",o:["onze heures et quart","minuit moins le quart","minuit et quart"],a:1,e:"23 h 45 = minuit moins le quart."}],
+ defi:"Racontez votre routine du matin pendant les vacances."},
+{d:17,th:"Thème 8 · Les loisirs",delf:"PO1 · PE",ti:"Inviter, refuser",mot:"le patin à glace",qs:[
+ {q:"« Tu veux venir au marché de Noël samedi ? » Vous refusez poliment :",o:["Non.","Oui, avec plaisir !","Désolé, je ne peux pas, je travaille."],a:2,e:"Pour refuser : désolé + je ne peux pas + une raison."},
+ {q:"Impératif (décorer, tu) : « ___ le sapin ! »",o:["Décores","Décore","Décorez"],a:1,e:"Verbes en -ER à l’impératif avec tu : pas de s. Décore !"}],
+ defi:"Écrivez un petit message pour inviter un ami à boire un chocolat chaud."},
+{d:18,th:"Thème 9 · La ville",delf:"CO · CE",ti:"Où est le cadeau ?",mot:"le traîneau",qs:[
+ {q:"Le cadeau est ___ le sapin.",o:["sous","sur","dans"],a:0,e:"On met les cadeaux sous le sapin."},
+ {q:"Je vais ___ marché de Noël.",o:["à le","au","à la"],a:1,e:"À + le = au : je vais au marché."}],
+ defi:"Expliquez le chemin de chez vous jusqu’à la boulangerie."},
+{d:19,th:"Thème 10 · La météo",delf:"CO · CE",ti:"Quel temps fait-il ?",mot:"le flocon",qs:[
+ {q:"Vers le 21 décembre, quelle saison commence en France ?",o:["l’automne","l’hiver","le printemps"],a:1,e:"L’hiver commence vers le 21 décembre."},
+ {q:"Il fait -2 °C. On dit :",o:["Il fait moins deux degrés.","Il fait deux degrés.","Il est moins deux."],a:0,e:"-2 °C = il fait moins deux degrés."}],
+ defi:"Quel temps fait-il aujourd’hui chez vous ? Utilisez « il fait » ou « il y a »."},
+{d:20,th:"Thème 11 · Les vacances",delf:"PE",ti:"Futur proche, passé récent",mot:"la carte postale",qs:[
+ {q:"Demain, nous ___ partir en vacances.",o:["allons","venons","sommes"],a:0,e:"Futur proche : aller + infinitif."},
+ {q:"Regarde, le Père Noël ___ de passer !",o:["va","vient","est"],a:1,e:"Passé récent : venir de + infinitif."}],
+ defi:"Écrivez une carte postale de 3 phrases depuis un lieu de vacances d’hiver."},
+{d:21,th:"Thème 12 · Le sport",delf:"PO1",ti:"Le passé composé (avoir)",mot:"le ski",qs:[
+ {q:"Hier, j’___ fait du ski.",o:["suis","ai","as"],a:1,e:"Faire → avoir : j’ai fait."},
+ {q:"Nous ___ patiné sur la glace.",o:["avons","sommes","ont"],a:0,e:"Patiner → avoir : nous avons patiné."}],
+ defi:"Racontez ce que vous avez fait le week-end dernier."},
+{d:22,th:"Thème 13 · La santé",delf:"PO3",ti:"Trop de chocolat !",mot:"le pain d’épices",qs:[
+ {q:"J’ai mangé trop de chocolat : j’ai mal ___ ventre.",o:["à la","au","aux"],a:1,e:"Le ventre → au ventre."},
+ {q:"J’ai mal ___ tête.",o:["à la","au","aux"],a:0,e:"La tête → à la tête."}],
+ defi:"Jouez la scène chez le médecin : dites où vous avez mal."},
+{d:23,th:"Thème 14 · Le travail",delf:"PO1",ti:"Le passé composé (être)",mot:"le lutin",qs:[
+ {q:"Le Père Noël ___ parti à minuit.",o:["a","est","as"],a:1,e:"Partir → être : il est parti."},
+ {q:"Les lutins sont ___ à l’atelier.",o:["arrivé","arrivée","arrivés"],a:2,e:"Avec être, on accorde : ils sont arrivés."}],
+ defi:"Le Père Noël a un métier ! Décrivez votre métier ou le métier de vos rêves."},
+{d:24,th:"Thèmes 15-16 · Préparation DELF",delf:"CE",ti:"Le message de Tom",mot:"le réveillon",txt:"Chère Léa,\nJoyeux Noël ! Ce soir, c’est le réveillon chez mes grands-parents, à Lyon. Nous allons manger une bûche au chocolat. Demain matin, nous allons ouvrir les cadeaux sous le sapin.\nBises,\nTom",qs:[
+ {q:"Où est le réveillon de Tom ?",o:["à Paris","à Lyon","à Lille"],a:1,e:"« chez mes grands-parents, à Lyon »."},
+ {q:"Qu’est-ce qu’ils vont manger ?",o:["une bûche au chocolat","une galette","une tarte aux pommes"],a:0,e:"« Nous allons manger une bûche au chocolat »."},
+ {q:"Quand vont-ils ouvrir les cadeaux ?",o:["ce soir","demain matin","demain soir"],a:1,e:"« Demain matin, nous allons ouvrir les cadeaux »."}],
+ defi:"Répondez à Tom : écrivez-lui 4 ou 5 phrases sur votre Noël. Joyeux Noël !"}
+];
+const order=[13,4,21,8,1,17,10,24,6,15,2,19,9,22,3,12,18,7,23,5,14,11,20,16];
+const cols=[["#c8102e","#a00d24","#f2b632","#fff0b8"],["#1f6b43","#16523a","#e8eef8","#ffffff"],["#2c5aa0","#22467e","#f2b632","#fff0b8"],["#c98a0e","#8a5a00","#c8102e","#ff6b7d"]];
+const pats=[
+ c=>`repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 9px,transparent 9px 20px),${c}`,
+ c=>`radial-gradient(rgba(255,255,255,.22) 2.2px,transparent 2.8px) 0 0/16px 16px,${c}`,
+ c=>`radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 2.2px) 0 0/22px 22px,radial-gradient(rgba(255,255,255,.12) 3px,transparent 3.6px) 11px 11px/22px 22px,${c}`,
+ c=>`repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 12px),repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 2px,transparent 2px 12px),${c}`];
+const wide={6:"w2 x6",11:"w2",18:"w2 x18",24:"big"};
+const bow=(r,l)=>`<svg class="bow" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20 C20 2 4 4 6 16 C8 28 22 26 32 20Z" fill="${r}"/><path d="M32 20 C44 2 60 4 58 16 C56 28 42 26 32 20Z" fill="${r}"/><path d="M14 12 C18 10 24 14 28 18" stroke="${l}" stroke-width="2" fill="none" opacity=".8"/><path d="M50 12 C46 10 40 14 36 18" stroke="${l}" stroke-width="2" fill="none" opacity=".8"/><path d="M30 22 L22 38 L27 36 L30 39Z M34 22 L42 38 L37 36 L34 39Z" fill="${r}"/><circle cx="32" cy="20" r="6" fill="${l}"/><circle cx="32" cy="20" r="4.2" fill="${r}"/></svg>`;
+const lockSvg=`<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6.5" rx="1.5" fill="currentColor"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>`;
+const star=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z" fill="#f2b632" stroke="${c}" stroke-width="1"/></svg>`;
+const KEY="avent-a1-open";
+let opened=new Set();
+try{opened=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...opened]))}catch(e){}};
+const grid=document.getElementById("grid"),dlg=document.getElementById("dlg"),prof=document.getElementById("prof");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const unlocked=d=>{if(prof.checked)return true;const n=new Date(),m=n.getMonth();return m===0||(m===11&&n.getDate()>=d)};
+const colOf=d=>cols[d%4];
+function render(){
+ const n=new Date(),td=n.getMonth()===11?n.getDate():0;
+ grid.innerHTML=order.map(d=>{const c=colOf(d),u=unlocked(d),o=opened.has(d),x=D.find(e=>e.d===d);
+  const cls=["door",wide[d]||"",o?"open":"",d===td&&!o?"today":""].join(" ");
+  const inner=o?`<span class="opened">${star(c[0])}<em>${esc(x.mot)}</em></span>`
+   :`<span class="rv"></span><span class="rh"></span>${bow(c[2],c[3])}${u?"":`<span class="lock">${lockSvg}<span>le ${d} déc.</span></span>`}`;
+  return `<button class="${cls}" data-d="${d}" style="--c:${c[0]};--c2:${c[1]};--rib:${c[2]};--ribL:${c[3]};--bgx:${pats[d%4](c[0])}" ${u?"":"disabled"} aria-label="Porte ${d}${o?", déjà ouverte":u?"":", s’ouvre le "+d+" décembre"}"><span class="num">${d}</span>${inner}</button>`}).join("");
+ document.getElementById("count").textContent=`${opened.size} / 24 portes ouvertes`;
+ document.getElementById("meter").style.width=(opened.size/24*100)+"%";
+}
+function openDay(d){
+ const x=D.find(e=>e.d===d),c=colOf(d);
+ dlg.style.setProperty("--c",c[0]);
+ dlg.innerHTML=`<div class="dh"><div class="tag">${esc(d)} décembre · ${esc(x.th)} · DELF ${esc(x.delf)}</div><h2 id="dtitle">${esc(x.ti)}</h2><button class="close" aria-label="Fermer">×</button></div>
+ <div class="db"><div class="mot"><span>Le mot du jour</span><strong>${esc(x.mot)}</strong></div>
+ ${x.txt?`<p class="txt">${esc(x.txt)}</p>`:""}
+ ${x.qs.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}
+ <div class="defi"><span>Le défi du jour</span>${esc(x.defi)}<label for="w" style="position:absolute;left:-9999px">Ma réponse</label><textarea id="w" placeholder="Écrivez votre réponse ici…"></textarea><div class="wrow"><button type="button" id="cp">Copier ma réponse</button><small id="st">Votre texte reste enregistré sur cet appareil.</small></div></div></div>`;
+ dlg.querySelector(".close").onclick=()=>dlg.close();
+ const w=dlg.querySelector("#w"),st=dlg.querySelector("#st"),k="avent-a1-txt-"+d;
+ try{w.value=localStorage.getItem(k)||""}catch(e){}
+ w.oninput=()=>{try{localStorage.setItem(k,w.value);st.textContent="Enregistré sur cet appareil."}catch(e){st.textContent="Attention : ce navigateur n’enregistre pas. Copiez votre texte avant de fermer."}};
+ dlg.querySelector("#cp").onclick=async()=>{const nm=who.value.trim();
+  const t=`${nm?nm+" — ":""}Calendrier de l’Avent A1, ${d} décembre\nDéfi : ${x.defi}\n\n${w.value.trim()}`;
+  try{await navigator.clipboard.writeText(t);st.textContent="Copié ! Collez-le dans un message pour votre professeur."}
+  catch(e){w.focus();w.select();st.textContent="Sélectionné : faites Ctrl+C (ou Cmd+C) pour copier."}};
+ dlg.querySelectorAll(".q").forEach(qe=>{const q=x.qs[+qe.dataset.i],fb=qe.querySelector(".fb");
+  qe.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+   if(j===q.a){qe.querySelectorAll(".opts button").forEach(bb=>{bb.disabled=true});b.classList.add("ok");fb.textContent="Bravo ! "+q.e}
+   else{b.classList.add("ko");b.disabled=true;fb.textContent="Pas tout à fait… Essayez encore !"}
+   fb.classList.add("show")})});
+ if(!opened.has(d)){opened.add(d);save();render()}
+ try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}
+}
+grid.addEventListener("click",e=>{const b=e.target.closest(".door");if(b&&!b.disabled)openDay(+b.dataset.d)});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+prof.addEventListener("change",render);
+const who=document.getElementById("who");
+try{who.value=localStorage.getItem("avent-a1-who")||""}catch(e){}
+who.addEventListener("input",()=>{try{localStorage.setItem("avent-a1-who",who.value)}catch(e){}});
+const profBox=document.getElementById("profBox");
+const checkHash=()=>{const on=location.hash==="#prof";profBox.hidden=!on;prof.checked=on;render()};
+addEventListener("hashchange",checkHash);
+checkHash();
+/* guirlande */
+const g=document.getElementById("garland"),bc=["#ff4d5e","#f2b632","#3ddc84","#5aa9ff"];let s="";
+for(let i=0;i<12;i++){const x=i*100;s+=`<path d="M${x} 8 Q${x+50} 52 ${x+100} 8" fill="none" stroke="#123a24" stroke-width="3"/>`;
+ [25,50,75].forEach((t,k)=>{const u=t/100,y=8*(1-u)*(1-u)+2*(1-u)*u*52+u*u*8,cx=x+t,col=bc[(i*3+k)%4];
+  s+=`<g><rect x="${cx-4}" y="${y-2}" width="8" height="7" rx="1.5" fill="#3b3f46"/><ellipse class="bulb" style="animation-delay:${((i*3+k)%5)*.45}s" cx="${cx}" cy="${y+15}" rx="7" ry="11" fill="${col}"/><circle cx="${cx}" cy="${y+15}" r="16" fill="${col}" opacity=".18"/></g>`})}
+g.innerHTML=s;
+/* neige */
+const cv=document.getElementById("snow"),ctx=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let W=0,H=0,fl=[];
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;fl=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.7+.3,w:Math.random()*6.28}))};
+const frame=()=>{ctx.clearRect(0,0,W,H);ctx.fillStyle="rgba(255,255,255,.85)";for(const f of fl){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.28);ctx.fill();if(!rm){f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}}}if(!rm)requestAnimationFrame(frame)};
+addEventListener("resize",()=>{size();if(rm)frame()});size();frame();
+}
+</script>
+</body>
+</html>
