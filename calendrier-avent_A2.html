@@ -61,6 +61,14 @@ ol{padding-left:1.4em;margin:0 0 14px}
 li{margin:6px 0}
 .ans{display:none;color:var(--olive);font-weight:600}
 .show .ans{display:inline}
+li{margin:10px 0}
+.in{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px 12px;font:16px Poppins,sans-serif;color:#22203a;background:#fff;border:1.5px solid #d8cfbf;border-radius:10px}
+.in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(44,95,168,.2)}
+textarea.in{min-height:110px;resize:vertical;line-height:1.5}
+.show .in.good{border-color:var(--olive);background:#f1f5e6}
+.tick{display:none;color:var(--olive);font-weight:700;margin-left:6px}
+.show .good+.tick,.show li:has(.good) .tick{display:inline}
+.saved{font-size:13px;color:#6b6780;margin:8px 0 0;min-height:1.2em}
 .rule{background:#e8eef8;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .rule b{color:var(--blue)}
 .defi{background:#fbefd6;border-radius:10px;padding:10px 14px;margin:0;font-size:15px}
@@ -83,7 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
 <header>
   <div class="brand"><b>Olala francés</b> · niveau A2</div>
   <h1>Calendrier de l'avent <em>en français</em></h1>
-  <p class="lead">Chaque jour de décembre, une porte s'ouvre : un petit point de grammaire, du vocabulaire ou une tradition de Noël en France. Lis, réponds, puis vérifie avec « Voir les réponses ».</p>
+  <p class="lead">Chaque jour de décembre, une porte s'ouvre : un petit point de grammaire, du vocabulaire ou une tradition de Noël en France. Écris tes réponses dans la case, puis vérifie avec « Voir les réponses ». Tes réponses restent enregistrées sur ton appareil.</p>
   <div id="profTag"></div>
 </header>
 <main><div class="grid" id="grid"></div></main>
@@ -92,7 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
 <dialog id="dlg" aria-labelledby="dTitle">
   <div class="dh"><div class="tag" id="dTag"></div><h2 id="dTitle"></h2><div class="dn" id="dNum"></div></div>
   <div class="db" id="dBody"></div>
-  <div class="btns"><button class="b b1" id="bShow">Voir les réponses</button><button class="b b2" id="bClose">Fermer</button></div>
+  <div class="btns"><button class="b b1" id="bShow">Voir les réponses</button><button class="b b2" id="bCopy">Copier mes réponses</button><button class="b b2" id="bClose">Fermer</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -179,6 +187,9 @@ if(prof)document.getElementById('profTag').innerHTML='<span class="prof">Mode pr
 
 let done=[];try{done=JSON.parse(localStorage.getItem('avent-a2')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('avent-a2',JSON.stringify(done))}catch(e){}};
+let rep={},cur=0;try{rep=JSON.parse(localStorage.getItem('avent-a2-rep')||'{}')}catch(e){}
+const saveRep=()=>{try{localStorage.setItem('avent-a2-rep',JSON.stringify(rep))}catch(e){}};
+const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const isOpen=n=>{if(prof)return true;const d=new Date(),m=d.getMonth();if(m===10)return false;if(m===11)return d.getDate()>=n;return true};
 
@@ -212,9 +223,13 @@ function open(n){
   document.getElementById('dTitle').textContent=d.h;
   document.getElementById('dNum').textContent=n;
   body.className='db';
+  cur=n;const r=rep[n]||{};
   body.innerHTML=(d.txt?`<p class="txt">${d.txt}</p>`:'')+`<p class="consigne">${d.c}</p><ol>`+
-    d.q.map(([q,a])=>`<li>${esc(q)} <span class="ans">→ ${a}</span></li>`).join('')+'</ol>'+
-    (d.rule?`<p class="rule">${d.rule}</p>`:'')+(d.defi?`<p class="defi"><b>Défi du jour :</b> ${d.defi}</p>`:'');
+    d.q.map(([q,a],i)=>`<li>${esc(q)} <span class="tick">✓</span> <span class="ans">→ ${a}</span><input class="in" id="r${n}-${i}" data-k="q${i}" autocomplete="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Réponse ${i+1}" value="${h(r['q'+i]||'')}"></li>`).join('')+'</ol>'+
+    (d.rule?`<p class="rule">${d.rule}</p>`:'')+
+    (d.defi?`<p class="defi"><b>Défi du jour :</b> ${d.defi}</p><textarea class="in" id="r${n}-defi" data-k="defi" placeholder="Écris ici…" aria-label="Défi du jour">${h(r.defi||'')}</textarea>`:'')+
+    '<p class="saved" id="saved"></p>';
+  mark();
   bShow.textContent='Voir les réponses';
   body.scrollTop=0;
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
@@ -222,7 +237,20 @@ function open(n){
 }
 grid.addEventListener('click',e=>{const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
   if(!isOpen(n)){say(`Patience ! Cette porte s'ouvre le ${n} décembre.`);return}open(n)});
-bShow.addEventListener('click',()=>{const on=body.classList.toggle('show');bShow.textContent=on?'Cacher les réponses':'Voir les réponses'});
+bShow.addEventListener('click',()=>{const on=body.classList.toggle('show');bShow.textContent=on?'Cacher les réponses':'Voir les réponses';mark()});
+/* réponses des élèves */
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.!?…]+$/,'').replace(/\s+/g,' ').trim();
+function mark(){const d=D[cur-1];body.querySelectorAll('input.in').forEach((el,i)=>{const v=norm(el.value);el.classList.toggle('good',!!v&&v===norm(d.q[i][1]))})}
+let st;
+body.addEventListener('input',e=>{const el=e.target.closest('.in');if(!el)return;
+  (rep[cur]=rep[cur]||{})[el.dataset.k]=el.value;saveRep();
+  if(body.classList.contains('show'))mark();
+  const s=document.getElementById('saved');s.textContent='Enregistré sur cet appareil';clearTimeout(st);st=setTimeout(()=>s.textContent='',1500)});
+document.getElementById('bCopy').addEventListener('click',async()=>{const d=D[cur-1],r=rep[cur]||{};
+  let t=`Calendrier de l'avent – Jour ${cur} : ${d.h}\n`+d.q.map(([q],i)=>`${i+1}. ${q.replace(/___/g,'…')}\n   → ${r['q'+i]||''}`).join('\n');
+  if(d.defi)t+=`\n\nDéfi du jour :\n${r.defi||''}`;
+  try{await navigator.clipboard.writeText(t);say('Réponses copiées ! Tu peux les coller dans un message pour ton prof.')}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();say(ok?'Réponses copiées !':'La copie ne marche pas ici : sélectionne ton texte à la main.')}});
 document.getElementById('bClose').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
