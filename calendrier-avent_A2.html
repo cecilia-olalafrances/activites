@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>calendrier-avent_A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux et festif, mais adulte (charte Olala francés)
+   IDEA: un vrai calendrier de l'Avent en carton, 24 portes sous une guirlande, une nuit de neige
+   PICTURE: guirlande lumineuse + neige qui tombe + grille de portes numérotées
+   COLOUR and TYPE: nuit bleu A2, portes bordeaux / moutarde / olive ; Lora pour les chiffres, Poppins pour le texte
+   LAYOUT: titre, puis la grille de portes ; chaque porte ouvre une fiche du jour */
+:root{color-scheme:dark;--night:#0c1d3a;--night2:#16305c;--blue:#2c5fa8;--ink:#f6f1e7;--muted:#c7d2e6;
+--bord:#7d1f37;--mout:#c9972b;--olive:#66773a;--paper:#fbf7ef;--pink:#e2b8c0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,var(--night2),var(--night) 60%);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.garland{position:relative;z-index:1;width:100%;height:84px;display:block}
+.bulb{animation:blink 2.4s infinite ease-in-out}
+.bulb:nth-of-type(2n){animation-delay:1.2s}
+.bulb:nth-of-type(3n){animation-delay:.6s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+header,main,footer{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding-top:8px;padding-bottom:20px;text-align:center}
+.brand{font-size:14px;color:var(--muted);letter-spacing:.02em}
+.brand b{color:var(--mout);font-weight:600}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Lora,Georgia,serif;margin:6px 0 10px;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--pink)}
+.lead{max-width:60ch;margin:0 auto;color:var(--muted)}
+.prof{display:inline-block;margin-top:12px;font-size:13px;background:var(--mout);color:#2a1d05;padding:4px 12px;border-radius:99px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:10px 0 40px}
+.door{position:relative;aspect-ratio:3/4;border:1px solid rgba(255,255,255,.16);border-radius:16px;cursor:pointer;padding:6px 4px 2px;
+ background:radial-gradient(circle at 50% 55%,var(--glow) 0,transparent 70%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+ box-shadow:0 10px 24px rgba(0,0,0,.3);overflow:hidden;--glow:rgba(125,31,55,.45)}
+.door:nth-child(4n+2){--glow:rgba(201,151,43,.4)}
+.door:nth-child(4n+3){--glow:rgba(102,119,58,.5)}
+.door:nth-child(4n){--glow:rgba(44,95,168,.55)}
+.door::before{content:"";position:absolute;left:-4%;right:-4%;top:-6px;height:16px;background:#fff;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.9;z-index:1}
+.door svg{width:100%;height:100%;display:block;transform-origin:50% 90%;transition:transform .3s}
+.door:hover:not(.locked) svg,.door:focus-visible svg{animation:wiggle .6s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg) scale(1.04)}65%{transform:rotate(4deg) scale(1.04)}}
+.door:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.door.locked svg{filter:saturate(.35) brightness(.75)}
+.door.locked{cursor:not-allowed}
+.door .ok{position:absolute;top:12px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--mout);color:#2a1d05;font:700 14px/24px Poppins,sans-serif;text-align:center;z-index:2}
+.door.done{border-color:rgba(246,241,231,.55)}
+dialog{border:0;padding:0;border-radius:18px;max-width:min(680px,94vw);width:100%;background:var(--paper);color:#22203a;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(6,14,30,.7)}
+.dh{background:var(--bord);color:var(--ink);padding:22px 26px 18px;position:relative}
+.dh .tag{font-size:13px;color:#f3d48f}
+.dh h2{font:700 clamp(24px,4vw,32px)/1.1 Lora,Georgia,serif;margin:4px 0 0;padding-right:40px}
+.dn{position:absolute;right:20px;top:16px;font:700 40px/1 Lora,serif;opacity:.35}
+.db{padding:20px 26px 24px;max-height:68vh;overflow:auto}
+.txt{background:#fff;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 16px}
+.consigne{font-weight:600;color:var(--bord);margin:0 0 8px}
+ol{padding-left:1.4em;margin:0 0 14px}
+li{margin:6px 0}
+.ans{display:none;color:var(--olive);font-weight:600}
+.show .ans{display:inline}
+li{margin:10px 0}
+.in{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px 12px;font:16px Poppins,sans-serif;color:#22203a;background:#fff;border:1.5px solid #d8cfbf;border-radius:10px}
+.in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(44,95,168,.2)}
+textarea.in{min-height:110px;resize:vertical;line-height:1.5}
+.show .in.good{border-color:var(--olive);background:#f1f5e6}
+.tick{display:none;color:var(--olive);font-weight:700;margin-left:6px}
+.show .good+.tick,.show li:has(.good) .tick{display:inline}
+.saved{font-size:13px;color:#6b6780;margin:8px 0 0;min-height:1.2em}
+.rule{background:#e8eef8;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.rule b{color:var(--blue)}
+.rule summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:28px}
+.rule p{margin:8px 0 0}
+.defi{background:#fbefd6;border-radius:10px;padding:10px 14px;margin:0;font-size:15px}
+.defi b{color:#8a5f0c}
+.btns{display:flex;flex-wrap:wrap;gap:10px;padding:0 26px 22px}
+button.b{min-height:44px;border:0;border-radius:99px;padding:0 20px;font:600 15px Poppins,sans-serif;cursor:pointer}
+.b1{background:var(--olive);color:#fff}.b2{background:#e4ddd0;color:#22203a}
+button.b:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--paper);color:#22203a;padding:12px 20px;border-radius:99px;font-weight:500;z-index:5;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dh,.db{padding-left:18px;padding-right:18px}.btns{padding:0 18px 18px}}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}.door:hover svg,.door:focus-visible svg{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<svg class="garland" viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg>
+<header>
+  <div class="brand"><b>Olala francés</b> · niveau A2</div>
+  <h1>Calendrier de l'Avent <em>en français</em></h1>
+  <p class="lead">Chaque jour de décembre, une porte s'ouvre : un petit point de grammaire, du vocabulaire ou une tradition de Noël en France. Écris tes réponses dans la case, puis vérifie avec « Voir les réponses ». Tes réponses restent enregistrées sur ton appareil.</p>
+  <div id="profTag"></div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<footer>Avec Cécilia Dabeau · Olala francés · Joyeuses fêtes !</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dh"><div class="tag" id="dTag"></div><h2 id="dTitle"></h2><div class="dn" id="dNum"></div></div>
+  <div class="db" id="dBody"></div>
+  <div class="btns"><button class="b b1" id="bShow">Voir les réponses</button><button class="b b2" id="bCopy">Copier mes réponses</button><button class="b b2" id="bClose">Fermer</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D=[
+{t:"Vocabulaire",h:"Les mots de Noël",c:"Complète avec : le sapin, l'étoile, la guirlande, la bougie, les cadeaux.",
+q:[["On décore ___ avec des boules.","le sapin"],["On met ___ tout en haut du sapin.","l'étoile"],["___ lumineuse clignote sur la fenêtre.","La guirlande"],["On allume ___ sur la table du dîner.","la bougie"],["Les enfants ouvrent ___ au pied du sapin.","les cadeaux"]],
+defi:"Quels objets de Noël il y a chez toi ? Fais une liste de 5 mots avec l'article."},
+{t:"La mode · présent",h:"Ma tenue d'hiver",c:"Complète avec : un bonnet, une écharpe, des gants, des bottes.",
+q:[["Il fait froid : je mets ___ sur la tête.","un bonnet"],["Pour avoir chaud au cou, je porte ___.","une écharpe"],["Pour protéger mes mains, je mets ___.","des gants"],["Il neige : je mets ___ aux pieds.","des bottes"]],
+defi:"Décris ta tenue d'aujourd'hui en 3 phrases : « Aujourd'hui, je porte… »"},
+{t:"Conjugaison · présent",h:"Le verbe mettre",c:"Conjugue le verbe mettre au présent.",
+q:[["Je ___ mon manteau.","mets"],["Tu ___ ton pull rouge ?","mets"],["Nous ___ la table pour le dîner.","mettons"],["Vous ___ des guirlandes dans le salon ?","mettez"],["Les enfants ___ leurs chaussons.","mettent"]],
+rule:"<b>Mettre :</b> je mets, tu mets, il/elle met, nous mettons, vous mettez, ils/elles mettent."},
+{t:"Culture · lecture",h:"Le calendrier de l'Avent",txt:"L'Avent, ce sont les quatre semaines avant Noël. En France, beaucoup de familles ont un calendrier de l'Avent. Il a souvent 24 petites fenêtres, une pour chaque jour, du 1er au 24 décembre. Chaque jour, les enfants ouvrent une fenêtre et trouvent une petite surprise : un chocolat, un bonbon ou une image.<br><br>Cette tradition vient d'Allemagne. Au XIX<sup>e</sup> siècle, les familles n'avaient pas de calendrier en carton : chaque jour, elles dessinaient un trait à la craie sur la porte, ou elles allumaient une bougie. Plus tard, on a fabriqué des calendriers en papier, puis des calendriers avec des chocolats.<br><br>Aujourd'hui, il y a des calendriers pour tous les goûts : avec du thé, des jouets ou des produits de beauté. Beaucoup d'adultes aiment aussi ouvrir leur petite fenêtre le matin !",c:"Lis le texte, puis réponds aux questions.",
+q:[["Qu'est-ce que l'Avent ?","les quatre semaines avant Noël"],["Qu'est-ce que les enfants trouvent derrière les fenêtres ?","un chocolat, un bonbon ou une image"],["De quel pays vient cette tradition ?","d'Allemagne"],["Au XIX<sup>e</sup> siècle, qu'est-ce que les familles faisaient chaque jour ?","elles dessinaient un trait à la craie sur la porte ou elles allumaient une bougie"],["Cite deux sortes de calendriers d'aujourd'hui.","par exemple : avec du thé, avec des jouets"]],
+rule:"Dans le texte, l'<b>imparfait</b> décrit une habitude du passé : les familles <b>dessinaient</b>, elles <b>allumaient</b>.",
+defi:"Écris 3 phrases : dans ton pays, est-ce qu'il y a des calendriers de l'Avent ? Quel calendrier tu préfères, et pourquoi ?"},
+{t:"Les partitifs",h:"Un chocolat chaud, s'il te plaît !",c:"Complète avec du, de la, de l' ou de.",
+q:[["Pour un chocolat chaud, il faut ___ lait,","du"],["___ chocolat noir,","du"],["___ cannelle,","de la"],["et ___ crème chantilly.","de la"],["Moi, je ne mets pas ___ sucre.","de"]],
+rule:"<b>Après une négation</b>, du / de la / des deviennent <b>de</b> (d' devant une voyelle)."},
+{t:"Culture · lecture",h:"La Saint-Nicolas",txt:"Le 6 décembre, dans l'est et le nord de la France, on fête la Saint-Nicolas. C'est une fête très importante en Lorraine et en Alsace, et aussi en Belgique et au Luxembourg.<br><br>Saint Nicolas était un évêque. Il a vécu au IV<sup>e</sup> siècle, dans une ville qui se trouve aujourd'hui en Turquie. Selon la légende, il protège les enfants.<br><br>La veille, le 5 décembre au soir, les enfants mettent leurs chaussures devant la porte ou devant la cheminée. Ils laissent aussi une carotte pour l'âne de saint Nicolas. Le matin, ils trouvent des friandises : du pain d'épices, des clémentines et des chocolats. Mais saint Nicolas n'est pas seul : le Père Fouettard l'accompagne. Dans la tradition, il punit les enfants qui ne sont pas sages !<br><br>À Nancy, en Lorraine, il y a un grand défilé dans les rues, avec de la musique et un feu d'artifice.",c:"Lis le texte, puis réponds aux questions.",
+q:[["Quelle est la date de la Saint-Nicolas ?","le 6 décembre"],["Cite deux régions françaises où on fête la Saint-Nicolas.","la Lorraine et l'Alsace"],["Qui était saint Nicolas ?","un évêque (il a vécu au IV<sup>e</sup> siècle)"],["Qu'est-ce que les enfants font le 5 décembre au soir ?","ils mettent leurs chaussures devant la porte ou la cheminée et laissent une carotte pour l'âne"],["Qui accompagne saint Nicolas ?","le Père Fouettard"],["Qu'est-ce qu'il y a à Nancy ?","un grand défilé, avec de la musique et un feu d'artifice"]],
+rule:"<b>La veille</b> = le jour avant. La veille du 6 décembre, c'est le 5 décembre.",
+defi:"Dans ton pays, est-ce qu'on fête la Saint-Nicolas ? Est-ce qu'il y a une fête où les enfants reçoivent des friandises ? Raconte en 3 ou 4 phrases."},
+{t:"Passé composé · avoir",h:"Hier, on a préparé Noël",c:"Mets les phrases au passé composé.",
+q:[["J'achète un sapin.","J'ai acheté un sapin."],["Nous décorons le salon.","Nous avons décoré le salon."],["Tu choisis un cadeau.","Tu as choisi un cadeau."],["Ils prennent des photos.","Ils ont pris des photos."],["Elle écrit une carte.","Elle a écrit une carte."]],
+rule:"<b>Passé composé</b> = avoir au présent + participe passé. Exemples : regarder → j'ai regardé, finir → j'ai fini, faire → j'ai fait."},
+{t:"Lecture · passé composé avec être",h:"La Fête des Lumières à Lyon",txt:"Chaque année, autour du 8 décembre, Lyon organise la Fête des Lumières. Pendant quatre jours, des artistes illuminent les monuments, les places et les rues de la ville. Il y a beaucoup de monde : des visiteurs viennent de toute la France et d'autres pays.<br><br>Cette fête a une longue histoire. En 1852, les Lyonnais attendaient l'inauguration d'une statue de la Vierge Marie, sur la colline de Fourvière. Le 8 décembre, il faisait très mauvais et les organisateurs ont annulé les festivités. Mais le soir, le ciel s'est éclairci. Alors, les habitants ont mis des bougies sur leurs fenêtres pour fêter quand même l'événement.<br><br>Aujourd'hui encore, le 8 décembre, beaucoup de Lyonnais posent des lumignons sur leurs fenêtres : ce sont de petites bougies dans des verres.",c:"1. Lis le texte, puis réponds aux questions.",
+q:[["Combien de jours dure la Fête des Lumières ?","quatre jours"],["Qu'est-ce que les artistes font pendant la fête ?","ils illuminent les monuments, les places et les rues"],["En 1852, qu'est-ce que les Lyonnais attendaient ?","l'inauguration d'une statue de la Vierge Marie"],["Pourquoi les organisateurs ont-ils annulé les festivités ?","parce qu'il faisait très mauvais"],["Qu'est-ce qu'un lumignon ?","une petite bougie dans un verre"]],
+c2:"2. Complète au passé composé avec être.",
+q2:[["Le week-end dernier, Marie ___ (aller) à Lyon.","est allée"],["Elle ___ (arriver) le vendredi soir.","est arrivée"],["Ses amis ___ (venir) avec elle.","sont venus"],["Ils ___ (rester) trois jours.","sont restés"],["Ils ___ (rentrer) dimanche.","sont rentrés"]],
+rule:"Avec <b>être</b>, le participe s'accorde avec le sujet. Exemples : elle est sorti<b>e</b>, ils sont parti<b>s</b>."},
+{t:"L'imparfait",h:"Quand j'étais petit(e)…",c:"Conjugue les verbes à l'imparfait.",
+q:[["Je ___ (croire) au Père Noël.","croyais"],["Nous ___ (décorer) le sapin en famille.","décorions"],["Mes grands-parents ___ (venir) chez nous.","venaient"],["Il ___ (faire) très froid.","faisait"],["On ___ (manger) beaucoup de chocolat.","mangeait"]],
+rule:"<b>Imparfait</b> = radical de « nous » au présent + -ais, -ais, -ait, -ions, -iez, -aient. (nous finiss-ons → je finiss-ais)"},
+{t:"Passé composé ou imparfait",h:"Une soirée de Noël",c:"Complète : imparfait pour le décor, passé composé pour l'action.",
+q:[["Le 24 décembre, il ___ (neiger).","neigeait"],["Toute la famille ___ (être) dans le salon.","était"],["Soudain, quelqu'un ___ (frapper) à la porte.","a frappé"],["C'___ (être) le voisin !","était"],["Il nous ___ (apporter) une bûche.","a apporté"]],
+rule:"<b>Imparfait :</b> la situation, le décor (il faisait beau, nous regardions la télé…). <b>Passé composé :</b> l'événement qui arrive (soudain, le téléphone a sonné)."},
+{t:"Le comparatif",h:"Plus, moins, meilleur",c:"Complète avec plus, moins ou meilleur.",
+q:[["À Paris, il fait ___ froid en janvier qu'en juillet.","plus"],["En décembre, les nuits sont ___ longues qu'en juin.","plus"],["Le chocolat noir est ___ sucré que le chocolat au lait.","moins"],["Pour moi, le gâteau de ma grand-mère est ___ que le gâteau du supermarché.","meilleur"]],
+rule:"<b>Bon</b> devient <b>meilleur</b> : on ne dit pas « plus bon »."},
+{t:"La météo",h:"Quel temps fait-il ?",c:"Trouve l'expression : il neige, il gèle, il y a du vent, il y a du brouillard.",
+q:[["Des flocons blancs tombent du ciel :","il neige"],["Il fait -5 °C, l'eau devient de la glace :","il gèle"],["Les arbres bougent beaucoup :","il y a du vent"],["On ne voit rien à dix mètres :","il y a du brouillard"]],
+defi:"Quel temps fait-il aujourd'hui chez toi ? Et à Noël, en général ?"},
+{t:"Le futur proche",h:"Pendant les vacances…",c:"Fais des phrases au futur proche (aller + infinitif).",
+q:[["je / partir à la montagne","Je vais partir à la montagne."],["nous / faire du ski","Nous allons faire du ski."],["mes cousins / venir chez nous","Mes cousins vont venir chez nous."],["tu / dormir beaucoup ?","Tu vas dormir beaucoup ?"]],
+defi:"Qu'est-ce que tu vas faire pendant les vacances ? Écris 3 phrases."},
+{t:"L'impératif",h:"La recette du chocolat chaud",c:"Transforme les infinitifs en impératif (vous).",
+q:[["Faire chauffer le lait.","Faites chauffer le lait."],["Ajouter le chocolat en morceaux.","Ajoutez le chocolat en morceaux."],["Mélanger doucement.","Mélangez doucement."],["Mettre une pincée de cannelle.","Mettez une pincée de cannelle."],["Servir chaud.","Servez chaud."]],
+rule:"<b>Impératif</b> = présent sans le sujet : vous chantez → Chantez ! Attention aux verbes irréguliers : vous dites → Dites !"},
+{t:"Culture · lecture",h:"Les treize desserts de Provence",txt:"En Provence, le soir du 24 décembre, la famille partage le « gros souper », un repas simple, sans viande. Après ce repas, on sert treize desserts. Pourquoi treize ? Selon la tradition, ils représentent Jésus et les douze apôtres.<br><br>Sur la table, il y a d'abord les « quatre mendiants » : des figues sèches, des amandes, des noix (ou des noisettes) et des raisins secs. Il y a aussi des dattes, des fruits frais comme des oranges ou des mandarines, du nougat blanc et du nougat noir. Et au centre, il y a la pompe à l'huile : un pain sucré à l'huile d'olive. Attention : la tradition dit qu'on ne la coupe pas avec un couteau, on la casse avec les mains !<br><br>Les desserts restent sur la table pendant trois jours.",c:"Lis le texte, puis réponds aux questions.",
+q:[["Comment s'appelle le repas du 24 décembre au soir ?","le « gros souper »"],["Combien de desserts sert-on ?","treize"],["Selon la tradition, qu'est-ce qu'ils représentent ?","Jésus et les douze apôtres"],["Quels sont les « quatre mendiants » ?","des figues sèches, des amandes, des noix (ou des noisettes) et des raisins secs"],["Comment est-ce qu'on mange la pompe à l'huile ?","on la casse avec les mains (on ne la coupe pas avec un couteau)"],["Combien de temps les desserts restent-ils sur la table ?","trois jours"]],
+rule:"Dans le texte, <b>la</b> remplace « la pompe à l'huile » : on ne <b>la</b> coupe pas, on <b>la</b> casse. Le pronom se place devant le verbe.",
+defi:"Dans ton pays, quel est le dessert de Noël ? Décris-le en 3 ou 4 phrases."},
+{t:"Les pronoms COD",h:"Oui, je les emballe !",c:"Réponds avec le, la, l' ou les.",
+q:[["Tu emballes les cadeaux ? — Oui, je ___ emballe.","les"],["Tu as la liste des courses ? — Oui, je ___ ai.","l'"],["Tu décores le sapin ce soir ? — Oui, je ___ décore ce soir.","le"],["Tu vois tes cousins à Noël ? — Oui, je ___ vois.","les"],["Tu prépares la bûche ? — Oui, je ___ prépare.","la"]],
+rule:"Le pronom se place <b>devant le verbe</b>. Le / la deviennent <b>l'</b> devant une voyelle."},
+{t:"Lecture · production écrite",h:"Ma lettre au Père Noël",txt:"Cher Père Noël,<br><br>Je m'appelle Ana, j'ai 32 ans et j'habite à Séville, en Espagne. Je sais, je ne suis plus une enfant, mais j'ai encore envie de t'écrire !<br><br>Cette année, j'ai été très sage : j'ai commencé des cours de français et j'ai beaucoup travaillé. Avant, je ne comprenais rien. Maintenant, je peux lire de petits textes et parler un peu avec mon professeur.<br><br>Pour Noël, je voudrais un livre en français, parce que j'adore lire. Je voudrais aussi un voyage à Paris : je n'ai jamais vu la tour Eiffel !<br><br>Merci beaucoup et bon voyage avec tes rennes !<br>Ana",c:"Lis la lettre, puis réponds aux questions.",
+q:[["Quel âge a Ana et où est-ce qu'elle habite ?","elle a 32 ans et elle habite à Séville, en Espagne"],["Qu'est-ce qu'elle a commencé cette année ?","des cours de français"],["Avant, est-ce qu'elle comprenait le français ?","non, elle ne comprenait rien"],["Qu'est-ce qu'elle peut faire maintenant ?","lire de petits textes et parler un peu avec son professeur"],["Quels cadeaux est-ce qu'elle voudrait ?","un livre en français et un voyage à Paris"],["Pourquoi est-ce qu'elle voudrait aller à Paris ?","parce qu'elle n'a jamais vu la tour Eiffel"]],
+rule:"<b>ne… plus</b> = c'est fini (je ne suis plus une enfant). <b>ne… jamais</b> = pas une seule fois (je n'ai jamais vu…). <b>Je voudrais</b> = une demande polie.",
+defi:"Écris ta lettre au Père Noël en 6 à 8 phrases. Utilise « cette année, j'ai… », « avant… maintenant… » et « je voudrais… parce que… »."},
+{t:"Les prépositions de lieu",h:"On décore la maison",c:"Complète avec : sous, sur, en, entre, à côté.",
+q:[["Les cadeaux sont ___ le sapin.","sous"],["L'étoile est ___ haut du sapin.","en"],["La couronne est accrochée ___ la porte.","sur"],["Le chat dort ___ le canapé et la cheminée.","entre"],["Le sapin est ___ de la fenêtre.","à côté"]],
+defi:"Décris ton salon (ou ta pièce préférée) en 4 phrases avec des prépositions."},
+{t:"Lecture · la santé",h:"Chez le médecin",txt:"— Bonjour madame, asseyez-vous. Qu'est-ce qui ne va pas ?<br>— Bonjour docteur. Depuis deux jours, j'ai mal à la gorge et je tousse beaucoup.<br>— Vous avez de la fièvre ?<br>— Oui, hier soir, j'avais 38,5.<br>— Vous avez mal ailleurs ?<br>— Oui, j'ai un peu mal à la tête et je suis très fatiguée.<br>— Bon, je vais vous examiner. Ouvrez la bouche… Respirez fort… C'est un gros rhume. Ce n'est pas grave.<br>— Je peux aller travailler ?<br>— Non, restez chez vous deux ou trois jours. Reposez-vous et buvez beaucoup d'eau. Pour la fièvre, je vous fais une ordonnance.<br>— Merci docteur. Au revoir !",c:"1. Lis le dialogue, puis réponds aux questions.",
+q:[["Depuis quand la patiente est-elle malade ?","depuis deux jours"],["Quels sont ses symptômes ?","elle a mal à la gorge, elle tousse, elle a de la fièvre, elle a un peu mal à la tête et elle est très fatiguée"],["Qu'est-ce qu'elle a, selon le médecin ?","un gros rhume"],["Est-ce qu'elle peut aller travailler ?","non, elle doit rester chez elle deux ou trois jours"],["Quels conseils le médecin donne-t-il ?","se reposer et boire beaucoup d'eau"]],
+c2:"2. Complète avec au, à la, à l' ou aux.",
+q2:[["J'ai mal ___ gorge.","à la"],["J'ai mal ___ ventre.","au"],["J'ai mal ___ dents.","aux"],["J'ai mal ___ oreille.","à l'"]],
+rule:"<b>à + le = au</b>, <b>à + les = aux</b>. À la et à l' ne changent pas."},
+{t:"Le superlatif",h:"Le plus beau sapin du quartier",c:"Complète avec le plus, la plus ou le meilleur.",
+q:[["C'est ___ beau sapin du quartier.","le plus"],["En France, le jour ___ court de l'année est autour du 21 décembre.","le plus"],["C'est la rue ___ illuminée de la ville.","la plus"],["Pour moi, c'est ___ chocolat de la boîte.","le meilleur"]],
+rule:"<b>Superlatif</b> = le / la / les + plus + adjectif + de. <b>Bon</b> → <b>le meilleur</b>."},
+{t:"Culture · lecture",h:"Le réveillon et la bûche",txt:"En France, le 24 décembre au soir, beaucoup de familles font le réveillon de Noël : un grand dîner de fête. On commence souvent tard et on reste longtemps à table !<br><br>Au menu, on trouve souvent des huîtres, du saumon fumé ou du foie gras en entrée. Ensuite, on mange un plat principal, par exemple une dinde aux marrons. Comme dessert, on mange la bûche de Noël : un gâteau en forme de morceau de bois, au chocolat, au café ou aux fruits.<br><br>Après le dîner, certaines familles ouvrent les cadeaux le soir même. D'autres attendent le matin du 25 décembre. Et le 31 décembre ? On fait un autre réveillon, le réveillon de la Saint-Sylvestre, pour fêter la nouvelle année !",c:"Lis le texte, puis réponds aux questions.",
+q:[["Qu'est-ce que le réveillon de Noël ?","un grand dîner de fête, le 24 décembre au soir"],["Cite deux entrées du réveillon.","par exemple : des huîtres, du saumon fumé"],["Quel plat principal est cité dans le texte ?","une dinde aux marrons"],["Quelle forme a la bûche de Noël ?","la forme d'un morceau de bois"],["Quand est-ce que les familles ouvrent les cadeaux ?","le soir du 24 après le dîner, ou le matin du 25 décembre"],["Comment s'appelle le réveillon du 31 décembre ?","le réveillon de la Saint-Sylvestre"]],
+rule:"<b>Certaines familles… D'autres…</b> = on présente deux habitudes différentes.",
+defi:"Qu'est-ce qu'on mange à Noël dans ton pays ? Utilise « en entrée », « ensuite », « comme dessert » et du, de la, des."},
+{t:"Communication",h:"Les vœux de fin d'année",c:"Quelle formule utiliser ? Joyeux Noël, Bonne année, Joyeuses fêtes, Meilleurs vœux.",
+q:[["Le 25 décembre, on dit :","Joyeux Noël !"],["Le 1er janvier, on dit :","Bonne année !"],["En décembre, pour souhaiter toutes les fêtes en une fois :","Joyeuses fêtes !"],["Dans une carte un peu formelle, en janvier :","Meilleurs vœux !"]],
+rule:"En France, on peut souhaiter la bonne année pendant tout le mois de janvier.",
+defi:"Écris une petite carte de vœux à un(e) camarade de classe."},
+{t:"Jeu",h:"Devinettes de Noël",c:"Qui suis-je ?",
+q:[["Je suis vert, je vis dans la forêt, mais en décembre on me met dans le salon.","le sapin"],["Je suis blanche et froide, je tombe du ciel en hiver.","la neige"],["J'ai une barbe blanche et un manteau rouge, je passe par la cheminée.","le Père Noël"],["Je ressemble à un morceau de bois, mais je suis un gâteau.","la bûche de Noël"],["Je brille tout en haut du sapin.","l'étoile"]],
+defi:"Invente une devinette pour ton professeur !"},
+{t:"Grand quiz",h:"Joyeux Noël !",c:"Tu te souviens ? Réponds aux questions sur ce mois de décembre.",
+q:[["Le verbe mettre avec « nous » ?","nous mettons"],["Quelle ville fête les Lumières autour du 8 décembre ?","Lyon"],["Combien de desserts sert-on en Provence ?","treize"],["Venir au passé composé avec « ils » ?","ils sont venus"],["Qu'est-ce qu'on dit le 1er janvier ?","Bonne année !"]],
+defi:"Merci pour ce mois de français ! Joyeux Noël et à très vite en cours. — Cécilia"}
+];
+
+const esc=s=>s.replace(/___/g,'<b style="letter-spacing:.1em">_____</b>');
+const prof=location.hash==='#prof';
+if(prof)document.getElementById('profTag').innerHTML='<span class="prof">Mode prof : toutes les portes sont ouvertes</span>';
+
+let done=[];try{done=JSON.parse(localStorage.getItem('avent-a2')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('avent-a2',JSON.stringify(done))}catch(e){}};
+let rep={},cur=0;try{rep=JSON.parse(localStorage.getItem('avent-a2-rep')||'{}')}catch(e){}
+const saveRep=()=>{try{localStorage.setItem('avent-a2-rep',JSON.stringify(rep))}catch(e){}};
+const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const isOpen=n=>{if(prof)return true;const d=new Date(),m=d.getMonth();if(m===10)return false;if(m===11)return d.getDate()>=n;return true};
+
+const order=[13,4,21,8,17,1,10,24,6,15,3,19,12,22,7,2,18,9,23,5,14,20,11,16];
+const grid=document.getElementById('grid');
+/* illustrations des cases */
+const P='#fbf7ef',G='#e0b04a';
+const med=(x,y,r,bg,fg,n)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${bg}" stroke="rgba(0,0,0,.18)"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="central" font-family="Lora,Georgia,serif" font-weight="700" font-size="${(r*1.15).toFixed(1)}" fill="${fg}">${n}</text>`;
+const star=(cx,cy,R,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;p+=(i?'L':'M')+(cx+k*Math.cos(a)).toFixed(1)+' '+(cy+k*Math.sin(a)).toFixed(1)}return p+'Z'};
+const ART=[
+/* cadeau */ n=>`<rect x="14" y="52" width="72" height="68" rx="5" fill="#8f2340"/><rect x="66" y="52" width="20" height="68" rx="5" fill="#741a33"/><rect x="10" y="40" width="80" height="16" rx="4" fill="#b03252"/><rect x="45" y="40" width="10" height="80" fill="${G}"/><path d="M50 40C38 22 22 28 30 38C34 42 44 42 50 40Z" fill="${G}"/><path d="M50 40C62 22 78 28 70 38C66 42 56 42 50 40Z" fill="${G}"/><circle cx="50" cy="39" r="5" fill="#c9972b"/>${med(50,88,15,P,'#7d1f37',n)}`,
+/* pain d'épice */ n=>`<g fill="#b8743a"><circle cx="50" cy="32" r="17"/><rect x="33" y="44" width="34" height="48" rx="14"/><rect x="12" y="52" width="76" height="15" rx="7.5"/><rect x="33" y="80" width="14" height="40" rx="7" transform="rotate(8 40 80)"/><rect x="53" y="80" width="14" height="40" rx="7" transform="rotate(-8 60 80)"/></g><g stroke="${P}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M18 54Q21 59.5 18 65M82 54Q79 59.5 82 65M43 37Q50 43 57 37M33 113Q38 110 44 114M56 114Q62 110 67 113"/></g><circle cx="44" cy="29" r="2.5" fill="#3b2412"/><circle cx="56" cy="29" r="2.5" fill="#3b2412"/>${med(50,76,14,P,'#8a4f22',n)}`,
+/* renne */ n=>`<g stroke="#d9b47a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 42L30 14M32 22L20 17M35 30L44 18M60 42L70 14M68 22L80 17M65 30L56 18"/></g><ellipse cx="26" cy="52" rx="10" ry="5" transform="rotate(-25 26 52)" fill="#7a4d2b"/><ellipse cx="74" cy="52" rx="10" ry="5" transform="rotate(25 74 52)" fill="#7a4d2b"/><ellipse cx="50" cy="62" rx="23" ry="26" fill="#8a5a34"/><ellipse cx="50" cy="80" rx="15" ry="11" fill="#c79a6b"/><circle cx="41" cy="58" r="3" fill="#2b1a0e"/><circle cx="59" cy="58" r="3" fill="#2b1a0e"/><circle cx="50" cy="73" r="6" fill="#e2465f"/><circle cx="48" cy="71" r="1.6" fill="#fff" opacity=".7"/><path d="M30 93Q50 105 70 93" stroke="#7d1f37" stroke-width="5" fill="none" stroke-linecap="round"/>${med(50,112,14,G,'#3a2608',n)}`,
+/* lutin */ n=>`<path d="M26 60Q40 30 52 12Q64 30 74 60Z" fill="#4f7a32"/><path d="M52 12Q64 30 74 60H62Q60 36 52 12Z" fill="#3f6527"/><circle cx="52" cy="12" r="6" fill="${P}"/><path d="M31 70L13 61L31 84ZM69 70L87 61L69 84Z" fill="#e8b994"/><circle cx="50" cy="74" r="21" fill="#f1c9a5"/><rect x="24" y="54" width="52" height="10" rx="5" fill="${G}"/><circle cx="43" cy="72" r="2.6" fill="#2b1a0e"/><circle cx="57" cy="72" r="2.6" fill="#2b1a0e"/><ellipse cx="39" cy="80" rx="4" ry="2.5" fill="#f0a0a8"/><ellipse cx="61" cy="80" rx="4" ry="2.5" fill="#f0a0a8"/><path d="M44 83Q50 88 56 83" stroke="#7a3b2b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M30 95L36 103L43 95L50 103L57 95L64 103L70 95Z" fill="#7d1f37"/>${med(50,117,13,P,'#3f6527',n)}`,
+/* boule */ n=>`<circle cx="50" cy="11" r="4" stroke="${G}" stroke-width="2" fill="none"/><rect x="42" y="16" width="16" height="12" rx="2" fill="${G}"/><circle cx="50" cy="72" r="38" fill="#2c5fa8"/><path d="M50 34A38 38 0 0 1 50 110A26 38 0 0 0 50 34Z" fill="#244f8c"/><path d="M14 60Q32 52 50 60T86 60M15 86Q32 78 50 86T85 86" stroke="${P}" stroke-width="3" fill="none"/><ellipse cx="34" cy="52" rx="5" ry="10" fill="#fff" opacity=".25" transform="rotate(30 34 52)"/>${med(50,73,15,P,'#2c5fa8',n)}`,
+/* chaussette */ n=>`<path d="M34 26H70V82Q70 108 44 110H30Q14 110 15 97Q16 86 30 84L34 83Z" fill="#b03252"/><path d="M30 84Q16 86 15 97Q14 110 30 110H38Q31 98 30 84Z" fill="#66773a"/><path d="M58 30V84Q58 100 44 108Q70 106 70 82V30Z" fill="#8f2340"/><rect x="29" y="14" width="46" height="18" rx="6" fill="${P}"/>${med(51,60,14,P,'#7d1f37',n)}`,
+/* biscuit étoile */ n=>`<path d="${star(52,71,40,18)}" fill="#9c5f2c"/><path d="${star(50,68,40,18)}" fill="#c98a4b"/><path d="${star(50,68,32,14.5)}" fill="none" stroke="${P}" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>${med(50,70,13,'#e2465f','#fff',n)}`,
+/* bonhomme de neige */ n=>`<circle cx="50" cy="96" r="28" fill="${P}"/><path d="M50 68A28 28 0 0 1 50 124A20 28 0 0 0 50 68Z" fill="#dde5f0"/><circle cx="50" cy="52" r="18" fill="${P}"/><rect x="36" y="30" width="28" height="5" rx="2" fill="#1d1d2a"/><rect x="40" y="12" width="20" height="20" rx="2" fill="#1d1d2a"/><rect x="40" y="25" width="20" height="4" fill="#7d1f37"/><circle cx="44" cy="49" r="2.2" fill="#1d1d2a"/><circle cx="56" cy="49" r="2.2" fill="#1d1d2a"/><path d="M50 54L64 57L50 59Z" fill="#e8892b"/><rect x="33" y="66" width="34" height="8" rx="4" fill="#7d1f37"/><rect x="56" y="70" width="8" height="18" rx="3" fill="#7d1f37"/>${med(50,99,14,'#7d1f37',P,n)}`,
+/* sapin */ n=>`<rect x="44" y="108" width="12" height="14" fill="#6b4226"/><g fill="#3f6b34"><path d="M50 20L76 56H24Z"/><path d="M50 40L82 84H18Z"/><path d="M50 64L88 112H12Z"/></g><g fill="#345a2b"><path d="M50 20L76 56H50Z"/><path d="M50 40L82 84H50Z"/><path d="M50 64L88 112H50Z"/></g><path d="${star(50,18,10,4.2)}" fill="${G}"/><circle cx="40" cy="50" r="3.5" fill="#e2465f"/><circle cx="64" cy="74" r="3.5" fill="${G}"/><circle cx="30" cy="102" r="3.5" fill="#5aa0f0"/><circle cx="70" cy="104" r="3.5" fill="#e2465f"/>${med(50,92,13,P,'#3f6b34',n)}`
+];
+const shadow='<ellipse cx="50" cy="127" rx="30" ry="4" fill="rgba(0,0,0,.28)"/>';
+grid.innerHTML=order.map((n,i)=>`<button class="door${isOpen(n)?'':' locked'}${done.includes(n)?' done':''}" data-n="${n}" aria-label="Jour ${n}"><svg viewBox="0 0 100 133" aria-hidden="true">${shadow}${ART[i%ART.length](n)}</svg>${done.includes(n)?'<span class="ok">✓</span>':''}</button>`).join('');
+
+const dlg=document.getElementById('dlg'),body=document.getElementById('dBody'),bShow=document.getElementById('bShow');
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+
+function open(n){
+  const d=D[n-1];
+  document.getElementById('dTag').textContent=d.t;
+  document.getElementById('dTitle').textContent=d.h;
+  document.getElementById('dNum').textContent=n;
+  body.className='db';
+  cur=n;const r=rep[n]||{};
+  body.innerHTML=(d.txt?`<p class="txt">${d.txt}</p>`:'')+[[d.c,d.q,0]].concat(d.q2?[[d.c2,d.q2,d.q.length]]:[]).map(([c,qs,o])=>`<p class="consigne">${c}</p><ol>`+
+    qs.map(([q,a],j)=>{const i=o+j;return `<li>${esc(q)} <span class="tick">✓</span> <span class="ans">→ ${a}</span><input class="in" id="r${n}-${i}" data-k="q${i}" autocomplete="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Réponse ${j+1}" value="${h(r['q'+i]||'')}"></li>`}).join('')+'</ol>').join('')+
+    (d.rule?`<details class="rule"><summary>Besoin d'aide ? Voir la règle</summary><p>${d.rule}</p></details>`:'')+
+    (d.defi?`<p class="defi"><b>Défi du jour :</b> ${d.defi}</p><textarea class="in" id="r${n}-defi" data-k="defi" placeholder="Écris ici…" aria-label="Défi du jour">${h(r.defi||'')}</textarea>`:'')+
+    '<p class="saved" id="saved"></p>';
+  mark();
+  bShow.textContent='Voir les réponses';
+  body.scrollTop=0;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  if(!done.includes(n)){done.push(n);save();const b=grid.querySelector(`[data-n="${n}"]`);b.classList.add('done');b.insertAdjacentHTML('beforeend','<span class="ok">✓</span>')}
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
+  if(!isOpen(n)){say(`Patience ! Cette porte s'ouvre le ${n} décembre.`);return}open(n)});
+bShow.addEventListener('click',()=>{const on=body.classList.toggle('show');bShow.textContent=on?'Cacher les réponses':'Voir les réponses';mark()});
+/* réponses des élèves */
+const all=d=>d.q.concat(d.q2||[]);
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.!?…]+$/,'').replace(/\s+/g,' ').trim();
+function mark(){const d=D[cur-1];body.querySelectorAll('input.in').forEach((el,i)=>{const v=norm(el.value);el.classList.toggle('good',!!v&&v===norm(all(d)[i][1]))})}
+let st;
+body.addEventListener('input',e=>{const el=e.target.closest('.in');if(!el)return;
+  (rep[cur]=rep[cur]||{})[el.dataset.k]=el.value;saveRep();
+  if(body.classList.contains('show'))mark();
+  const s=document.getElementById('saved');s.textContent='Enregistré sur cet appareil';clearTimeout(st);st=setTimeout(()=>s.textContent='',1500)});
+document.getElementById('bCopy').addEventListener('click',async()=>{const d=D[cur-1],r=rep[cur]||{};
+  let t=`Calendrier de l'Avent – Jour ${cur} : ${d.h}\n`+all(d).map(([q],i)=>`${i+1}. ${q.replace(/___/g,'…').replace(/<[^>]+>/g,'')}\n   → ${r['q'+i]||''}`).join('\n');
+  if(d.defi)t+=`\n\nDéfi du jour :\n${r.defi||''}`;
+  try{await navigator.clipboard.writeText(t);say('Réponses copiées ! Tu peux les coller dans un message pour ton prof.')}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();say(ok?'Réponses copiées !':'La copie ne marche pas ici : sélectionne ton texte à la main.')}});
+document.getElementById('bClose').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* guirlande */
+const g=document.getElementById('garland');const cols=['#e2465f','#f3c34e','#8fc35a','#5aa0f0','#f6f1e7'];
+let path='M0 10',bulbs='';for(let i=0;i<=12;i++){const x=i*100;path+=` Q ${x+50} 60 ${x+100} 10`}
+for(let i=0;i<24;i++){const x=25+i*50,t=((x%100)/100),y=10+ (1-(2*t-1)**2)*25;
+  bulbs+=`<g class="bulb"><rect x="${x-3}" y="${y-2}" width="6" height="6" fill="#55606f"/><ellipse cx="${x}" cy="${y+12}" rx="7" ry="11" fill="${cols[i%5]}"/><ellipse cx="${x-2}" cy="${y+8}" rx="2" ry="4" fill="#fff" opacity=".6"/></g>`}
+g.innerHTML=`<path d="${path}" stroke="#1f3a2a" stroke-width="3" fill="none"/>`+bulbs;
+
+/* neige */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');let W,H,fl=[];
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;fl=Array.from({length:Math.min(140,Math.round(W/9))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6}))};
+rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+  for(const f of fl){if(!still){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}}
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+  if(!still)requestAnimationFrame(tick)}
+tick();
+}
+</script>
+</body>
+</html>
