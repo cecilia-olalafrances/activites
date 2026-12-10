@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulaire A0 · Olala francés</title>
+<meta name="claude:search" content="Page d'exercices de vocabulaire français pour débutants hispanophones (niveau A0) : fiches à retourner, QCM, écrire le mot, un ou une, associer et classer. Chaque apprenante travaille seule sur téléphone, avec écoute de la prononciation et révision de ses erreurs. Style sobre bordeaux, moutarde et olive, typographie Lora et Poppins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,400&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE: chaleureux et pro, sobre — une page = une chose à faire (charte Olala francés)
+   IDEA: un carnet de vocabulaire qu'on feuillette au calme entre deux cours
+   PICTURE: la carte d'exercice elle-même, grande, au centre
+   COLOUR and TYPE: papier, bleu nuit, bordeaux (actions), moutarde (accent), olive (réussite) · Lora + Poppins
+   LAYOUT: en-tête court, onglets d'exercices, choix de la liste, carte d'exercice */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF7,#14161F);--card:light-dark(#FFFFFF,#1E2130);--ink:light-dark(#1B2340,#EEF0F6);--mute:light-dark(#5B6075,#A9AEC2);
+--line:light-dark(#E6E3DD,#2F3346);--bx:light-dark(#9B2335,#E8798A);--onbx:light-dark(#FFFFFF,#14161F);--mo:light-dark(#D9A441,#E8B85A);
+--dj:light-dark(#8A5F0E,#E8B85A);--ol:light-dark(#4F6B3A,#9DBB7E);--olc:light-dark(#E6EDDC,#26301F);--bxc:light-dark(#F6E4E6,#3A1F26);--djc:light-dark(#F8ECCF,#3A3020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:Lora,Georgia,serif;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
+.es{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:760px;margin:0 auto;padding:24px 16px 8px;display:flex;align-items:center;gap:14px}
+.top svg{flex:none}
+.top h1{margin:0;font-size:28px;line-height:1.05}
+.lab{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dj)}
+</style>
+<header class="top">
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="8" fill="#9B2335"/><circle cx="22" cy="12" r="3.6" fill="#FBFAF7"/><path d="M14.5 6.5a10 10 0 0 0 0 11M29.5 6.5a10 10 0 0 1 0 11" stroke="#D9A441" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="19.6" y="18.5" width="4.8" height="19" rx="2.4" fill="#FBFAF7"/></svg>
+  <div><div class="lab">Niveau A0 · Vocabulaire du groupe</div><h1>Olala francés</h1><div class="es">Entre deux cours, à ton rythme · <i>Entre dos clases, a tu ritmo</i></div></div>
+</header>
+
+<style>
+.ctl{max-width:760px;margin:0 auto;padding:8px 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--bx);border-color:var(--bx);color:var(--onbx)}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.sets span{font-size:14px;color:var(--mute);margin-right:4px}
+.sets button{min-height:36px;padding:4px 12px;border-radius:4px;border:1px solid var(--line);background:transparent;font-size:14px}
+.sets button[aria-pressed=true]{background:var(--djc);border-color:var(--mo);font-weight:500}
+</style>
+<nav class="ctl" aria-label="Exercices">
+  <div class="tabs" id="tabs"></div>
+  <div class="sets" id="sets"></div>
+</nav>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);min-height:420px;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.head h2{margin:0;font-size:22px}
+.cons{margin:0}
+.prog{font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mo);transition:width .3s}
+.q{font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(26px,6vw,38px);line-height:1.15;text-align:center;margin:12px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+.qs{text-align:center;color:var(--mute);margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.c1{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:56px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-weight:500;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--bx)}
+.opt.ok{background:var(--olc);border-color:var(--ol);color:var(--ink)}
+.opt.sel{border:2px solid var(--bx)}
+.opt.done{background:var(--olc);border-color:var(--ol);opacity:.75}
+.opt:disabled{cursor:default}
+.fb{border-radius:8px;padding:12px 14px;margin:0}
+.fb.good{background:var(--olc)}.fb.bad{background:var(--bxc)}.fb.info{background:var(--djc)}
+.fb b{font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:48px;padding:10px 20px;border-radius:8px;border:1px solid var(--bx);background:var(--bx);color:var(--onbx);font-weight:500}
+.btn.ghost{background:transparent;color:var(--bx)}
+.say{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);vertical-align:middle;margin-left:6px}
+.say svg{width:20px;height:20px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--bg);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;width:100%}
+.card .note{font-family:Lora,Georgia,serif;font-style:italic;color:var(--mute)}
+input.w{width:100%;min-height:52px;font:inherit;font-size:20px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);text-align:center}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cols>div{display:flex;flex-direction:column;gap:8px}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.end{text-align:center}
+.score{font-family:Lora,Georgia,serif;font-size:52px;line-height:1;color:var(--bx);margin:8px 0}
+.rev{list-style:none;padding:0;margin:0;text-align:left;border-top:1px solid var(--line)}
+.rev li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot{max-width:760px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--mute)}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section class="stage" id="stage" aria-live="polite"></section></main>
+<p class="foot">Cécilia Dabeau · Olala francés — escuela francesa online. Tes erreurs sont gardées sur cet appareil pour la liste « À revoir ».</p>
+
+<script>
+{
+const RAW=`n|N|-|un sportif / une sportive|un deportista / una deportista|
+n|N|lf|la fête|la fiesta|
+n|N|m|un pont|un puente|
+n|N|m|un enfant|un niño|
+n|N|-|les vacances|las vacaciones|toujours au pluriel
+n|N|m|un écran|una pantalla|
+n|N|lm|le chauffage|la calefacción|
+n|N|m|un radiateur|un radiador|
+n|N|m|un voyage|un viaje|
+n|N|m|un souhait|un deseo|
+n|N|m|un amour|un amor|
+n|N|f|une emmerde|un problema|familier
+n|N|lf|la merde|la mierda|familier
+n|N|f|une poubelle|un tacho de basura|
+n|N|-|un travailleur / une travailleuse|un trabajador / una trabajadora|
+n|N|m|un jour|un día|les 24 heures
+n|N|f|une journée|una jornada|ce qu'on vit pendant 24 heures
+n|N|lm|le soir|la tarde-noche|la période
+n|N|lf|la soirée|la noche (lo que vivimos)|ce qu'on vit pendant « le soir »
+n|N|m|un plongeur|un buzo|
+n|N|-|l'humidité|la humedad|nom féminin
+n|N|f|une fille|una hija|
+n|N|m|un fils|un hijo|
+n|N|-|l'après-midi|la tarde|
+n|N|f|une ambiance|un ambiente|
+n|N|m|un cimetière|un cementerio|
+n|N|f|une montagne|una montaña|
+n|N|m|un village|un pueblo|
+n|N|m|un ordinateur|un ordenador|
+n|N|f|une batterie|una batería|
+n|N|f|une bourse|una beca|
+n|N|m|un été|un verano|
+n|N|-|l'escalade|la escalada|nom féminin
+n|N|f|une sœur|una hermana|
+n|N|-|l'histoire|la historia|nom féminin
+n|N|m|un musée|un museo|
+n|N|-|un cousin / une cousine|un primo / una prima|
+n|N|m|un hamburger|una hamburguesa|
+n|N|lm|le vin|el vino|
+n|N|m|un cadeau|un regalo|
+n|N|m|un livre|un libro|
+n|N|f|une bougie|una vela|
+n|N|m|un porte-bougie|un portavelas|
+n|N|m|un ensemble|un conjunto|
+n|N|lm|le sport|el deporte|
+n|N|lf|la nourriture|la comida|
+n|N|-|l'eau|el agua|nom féminin
+n|N|lm|le chaud|el calor|
+n|N|m|un requin|un tiburón|
+n|N|f|une tortue|una tortuga|
+n|N|lf|la peur|el miedo|
+n|N|lm|le goûter|la merienda|
+n|N|-|un chef / une cheffe|un jefe / una jefa|
+n|N|-|un serveur / une serveuse|un camarero / una camarera|
+n|N|m|un père|un padre|
+n|N|f|une mère|una madre|
+n|N|m|un foulard|un pañuelo (de vestir)|
+n|N|lm|le grand-père|el abuelo|
+n|N|m|un yaourt|un yogur|
+n|N|-|Noël|la Navidad|
+n|N|f|une maison de retraite|una residencia de ancianos|
+n|N|f|une course|una carrera|
+n|N|m|un centre commercial|un centro comercial|
+n|N|m|un vêtement|una prenda de ropa|
+n|N|f|une flûte|una flauta|
+n|N|f|une idole|un ídolo / una ídola|toujours « une », même pour un homme
+n|N|f|une danse|un baile|
+n|N|m|un AVC|un ictus|
+n|N|m|un dîner|una cena|
+n|N|-|l'alphabet|el alfabeto|nom masculin
+n|N|m|un abécédaire|un abecedario|
+n|N|m|un tiret|un guion|
+n|N|m|un mégot|una colilla|
+n|N|lm|le maïs|el maíz|
+n|N|f|une bijouterie|una joyería|
+n|N|f|une boulangerie|una panadería|
+n|N|m|un vaccin|una vacuna|
+n|N|m|un dessin|un dibujo|
+n|N|-|un styliste / une styliste|un diseñador / una diseñadora de moda|
+n|N|-|un élève / une élève|un alumno / una alumna|
+n|N|m|un garçon|un chico|
+n|N|m|un gâteau|un pastel|
+n|N|f|une procession|una procesión|
+n|N|-|un cheval / des chevaux|un caballo / unos caballos|
+n|N|f|une offrande|una ofrenda|
+n|N|f|une fleur|una flor|
+a|N|-|férié|feriado|un jour férié
+a|N|-|scolaire|escolar|
+a|N|-|jeune|joven|
+a|N|-|cher / chère|caro / cara|
+a|N|-|moche|feo / fea|
+a|N|-|joli / jolie|lindo / linda|
+a|N|-|beau / belle|lindo / linda|
+a|N|-|malade|enfermo / enferma|
+a|N|-|dernier / dernière|último / última|
+a|N|-|gros / grosse|gordo / gorda|
+a|N|-|important / importante|importante|
+num|N|-|vingt|veinte|
+num|N|-|soixante-quatre|sesenta y cuatro|
+num|N|-|quatre-vingts|ochenta|
+num|N|-|quatre-vingt-un|ochenta y uno|
+v|N|-|adorer|encantar|j'adore = me encanta
+v|N|-|détester|odiar|je déteste = odio
+v|N|-|travailler|trabajar|il travaille = él trabaja
+v|N|-|jouer|jugar|il / elle / on joue
+v|N|-|faire|hacer|
+v|N|-|emmener (quelqu'un)|llevar (a alguien)|
+v|N|-|avoir|tener|j'ai = tengo
+v|N|-|être|ser / estar|il est · ils sont · j'ai été
+v|N|-|aimer|amar / gustar|j'aime
+v|N|-|manger|comer|je mange
+v|N|-|dîner|cenar|je dîne
+v|N|-|danser|bailar|je danse · nous dansons
+v|N|-|aller|ir|je vais
+v|N|-|bronzer|broncearse|
+v|N|-|goûter|probar (comida)|
+v|N|-|donner|dar|il donne
+v|N|-|fêter|festejar|
+v|N|-|demander|pedir|ils demandent
+p|N|-|ça|eso|
+p|N|-|loin|lejos|
+p|N|-|près de|cerca de|
+p|N|-|demain|mañana|
+p|N|-|hier|ayer|
+p|N|-|aujourd'hui|hoy|
+p|N|-|avant-hier|anteayer|
+p|N|-|pendant|durante|
+p|N|-|pourquoi|¿por qué?|pour poser une question
+p|N|-|parce que|porque|pour répondre
+p|N|-|mais|pero|
+p|N|-|sans|sin|
+p|N|-|ensemble|juntos|
+p|N|-|très|muy|
+p|N|-|mieux|mejor|
+p|N|-|dans|dentro de / en|
+p|N|-|pour|para|
+p|N|-|seulement|solamente / solo|
+p|N|-|où|dónde|
+p|N|-|beaucoup de|mucho / mucha|
+x|N|-|à tes souhaits / à vos souhaits|¡salud!|quand quelqu'un éternue · puis : à tes amours, à tes emmerdes
+x|N|-|Quel jour on est ?|¿Qué día es hoy?|
+x|N|-|Où vas-tu ? / Où allez-vous ?|¿Adónde vas? / ¿Adónde van?|
+x|N|-|combien d'heures de voyage|cuántas horas de viaje|
+x|N|-|Quel jour aimes-tu ?|¿Qué día te gusta?|
+x|N|-|les vacances scolaires|las vacaciones escolares|
+x|N|-|faire de l'escalade|hacer escalada|
+x|N|-|boire un verre|tomar una copa|
+x|N|-|un ensemble de sport|un conjunto deportivo|
+x|N|-|aller en discothèque le soir|ir a la disco a la noche|
+x|N|-|je vais aux musées avec mes cousins|voy a los museos con mis primos|
+x|N|-|avoir peur|tener miedo|
+x|N|-|la prochaine fois|la próxima vez|
+x|N|-|mon chéri / ma chérie|mi querido / mi querida|
+x|N|-|je n'ai pas fait grand-chose|no hice gran cosa|
+x|N|-|par semaine|a la semana|par + période
+n|A|m|un petit|un pequeño|
+n|A|m|un trimestre|un trimestre|
+n|A|f|une matière|una asignatura|
+n|A|f|une option|una opción|
+n|A|m|un travail|un trabajo|
+n|A|f|une langue|una lengua / un idioma|
+n|A|-|un copain / une copine|un amigo / una amiga|
+n|A|m|un arrondissement|un distrito|
+n|A|-|un petit ami / une petite amie|un novio / una novia|
+n|A|m|un chien|un perro|
+n|A|m|un chat|un gato|
+n|A|m|un déchet|un residuo|
+n|A|-|les ressources humaines|los recursos humanos|
+n|A|f|une énergie|una energía|
+n|A|f|une entreprise|una empresa|
+n|A|m|un candidat|un candidato|
+n|A|lm|le lundi|el lunes|
+n|A|lm|le vendredi|el viernes|
+n|A|m|un mois|un mes|
+n|A|f|une heure|una hora|
+n|A|f|une maison|una casa|
+n|A|f|une semaine|una semana|
+n|A|lf|la famille|la familia|
+n|A|lm|le nord|el norte|
+a|A|-|noir / noire|negro / negra|
+a|A|-|bleu / bleue|azul|
+a|A|-|foncé / foncée|oscuro / oscura|
+a|A|-|court / courte|corto / corta|
+a|A|-|grand / grande|grande / alto|
+a|A|-|nouveau / nouvelle|nuevo / nueva|
+a|A|-|content / contente|contento / contenta|
+a|A|-|faux|falso|
+a|A|-|vrai|verdadero|
+num|A|-|vingt-quatre|veinticuatro|
+num|A|-|cinquante|cincuenta|
+v|A|-|s'appeler|llamarse|je m'appelle · il / elle s'appelle
+v|A|-|apprendre|aprender|j'apprends
+v|A|-|vouloir|querer|je veux · tu veux
+v|A|-|choisir|elegir|
+p|A|-|elle|ella|
+p|A|-|il|él|
+p|A|-|combien|cuánto|
+p|A|-|un peu|un poco|
+p|A|-|mon|mi|+ nom masculin ou voyelle
+p|A|-|mes|mis|
+p|A|-|et|y|
+p|A|-|avec|con|
+p|A|-|qui|quién|
+p|A|-|quel / quelle|cuál / qué|
+x|A|-|le premier octobre|el primero de octubre|
+x|A|-|jouer au padel|jugar al pádel|
+x|A|-|mes amis|mis amigos|liaison : mes_amis [z]`;
+const W=RAW.split('\n').map((l,i)=>{const [c,lv,a,fr,es,nt]=l.split('|');return{id:i,c,lv,a,fr,es,nt:nt||''}});
+const CAT={n:'Nom',v:'Verbe',a:'Adjectif',p:'Petit mot',num:'Nombre'};
+const MODES=[
+ {k:'fiches',t:'Fiches',h:'Retourne la carte. Tu sais ? Sinon, la carte revient plus tard.',s:'Voltear la tarjeta. ¿La sabes? Si no, vuelve más tarde.'},
+ {k:'qcm',t:'QCM',h:'Choisis la bonne traduction.',s:'Elegir la traducción correcta.'},
+ {k:'ecrire',t:'Écrire',h:'Écris le mot en français.',s:'Escribir la palabra en francés.'},
+ {k:'genre',t:'Un ou une ?',h:'Choisis le bon article.',s:'Elegir el artículo correcto.'},
+ {k:'assoc',t:'Associer',h:'Touche un mot français, puis sa traduction.',s:'Tocar una palabra en francés y luego su traducción.'},
+ {k:'classer',t:'Classer',h:'Quel type de mot ?',s:'¿Qué tipo de palabra es?'}];
+const SETS=[{k:'tout',t:'Tout'},{k:'N',t:'Nouveau'},{k:'A',t:'Ancien'},{k:'rev',t:'À revoir'}];
+const ROUND=10;
+let errs={};try{errs=JSON.parse(localStorage.getItem('olala-a0-errs')||'{}')}catch(e){}
+const saveE=()=>{try{localStorage.setItem('olala-a0-errs',JSON.stringify(errs))}catch(e){}};
+const miss=id=>{errs[id]=2;saveE()};
+const hit=id=>{if(errs[id]){errs[id]--;if(errs[id]<=0)delete errs[id];saveE()}};
+let mode='fiches',set='tout',S={};
+try{mode=localStorage.getItem('olala-a0-mode')||mode;set=localStorage.getItem('olala-a0-set')||set}catch(e){}
+if(!MODES.some(m=>m.k===mode))mode='fiches';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+let frVoice=null;
+const pickV=()=>{try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr(-|_)FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\s\/\s/g,', ').replace(/\(.*?\)/g,''));u.lang='fr-FR';u.rate=.85;if(frVoice)u.voice=frVoice;speechSynthesis.speak(u)}catch(e){}};
+const sayBtn=w=>`<button class="say" data-say="${w.id}" aria-label="Écouter">${SPK}</button>`;
+const isG=w=>['m','f','lm','lf'].includes(w.a);
+function pool(){
+ let p=W;
+ if(set==='N'||set==='A')p=p.filter(w=>w.lv===set);
+ if(set==='rev')p=p.filter(w=>errs[w.id]);
+ if(mode==='genre')p=p.filter(isG);
+ if(mode==='classer')p=p.filter(w=>w.c!=='x');
+ return p;
+}
+function nav(){
+ $('tabs').innerHTML=MODES.map(m=>`<button data-m="${m.k}" aria-pressed="${m.k===mode}">${m.t}</button>`).join('');
+ const n=Object.keys(errs).length;
+ $('sets').innerHTML='<span>Liste :</span>'+SETS.map(s=>`<button data-s="${s.k}" aria-pressed="${s.k===set}">${s.t}${s.k==='rev'?' ('+n+')':''}</button>`).join('');
+}
+const M=()=>MODES.find(m=>m.k===mode);
+const head=(i,n)=>`<div class="head"><h2>${M().t}</h2><span class="prog">${i} / ${n}</span></div><div class="bar"><i style="width:${n?i/n*100:0}%"></i></div><p class="cons">${M().h}<br><span class="es">${M().s}</span></p>`;
+function start(){
+ nav();
+ try{localStorage.setItem('olala-a0-mode',mode);localStorage.setItem('olala-a0-set',set)}catch(e){}
+ const p=pool();
+ const need=mode==='assoc'?3:mode==='qcm'?4:1;
+ if(p.length<need){
+  stage.innerHTML=`<div class="head"><h2>${M().t}</h2></div><p class="fb info">${set==='rev'?'Aucun mot à revoir pour l\'instant. Bravo : choisis une autre liste.<br><span class="es">No hay palabras para repasar por ahora.</span>':'Pas assez de mots dans cette liste.'}</p>`;return;
+ }
+ S={q:shuf(p).slice(0,mode==='fiches'?20:mode==='assoc'?Math.min(18,p.length):ROUND),i:0,ok:0,bad:[],done:false};
+ if(mode==='fiches'){S.dir='fr';S.flip=false;S.total=S.q.length}
+ if(mode==='assoc'){S.page=0}
+ draw();
+}
+function next(){S.i++;S.ans=false;draw()}
+function endRound(){
+ const n=mode==='fiches'?S.total:mode==='assoc'?S.q.length:S.q.length;
+ const bad=[...new Map(S.bad.map(w=>[w.id,w])).values()];
+ stage.innerHTML=`<div class="end"><h2>Série terminée</h2><div class="score">${S.ok} / ${n}</div><p class="es">${mode==='fiches'?'cartes sues du premier coup':'bonnes réponses'}</p></div>`+
+ (bad.length?`<p class="cons">À revoir · <span class="es">Para repasar</span></p><ul class="rev">${bad.map(w=>`<li><span><b>${esc(w.fr)}</b></span><span class="es">${esc(w.es)}</span></li>`).join('')}</ul>`:'')+
+ `<div class="row"><button class="btn" data-act="again">Nouvelle série</button>${Object.keys(errs).length&&set!=='rev'?'<button class="btn ghost" data-act="rev">Revoir mes erreurs</button>':''}</div>`;
+ nav();
+}
+function draw(){
+ if(mode==='fiches')return dFiches();
+ if(mode==='assoc')return dAssoc();
+ if(S.i>=S.q.length)return endRound();
+ const w=S.q[S.i];
+ if(mode==='qcm')return dQcm(w);
+ if(mode==='ecrire')return dEcrire(w);
+ if(mode==='genre')return dGenre(w);
+ if(mode==='classer')return dClasser(w);
+}
+function dFiches(){
+ if(!S.q.length)return endRound();
+ const w=S.q[0],front=S.dir==='fr'?w.fr:w.es,back=S.dir==='fr'?w.es:w.fr;
+ stage.innerHTML=head(S.total-S.q.length,S.total)+
+ `<div class="row"><button class="btn ghost" data-act="dir">${S.dir==='fr'?'Français → espagnol':'Espagnol → français'}</button></div>
+ <button class="card" data-act="flip" aria-label="Retourner la carte"><span class="q">${esc(front)}</span>${S.flip?`<span class="es" style="font-size:20px">${esc(back)}</span>${w.nt?`<span class="note">${esc(w.nt)}</span>`:''}`:'<span class="es">Touche pour retourner · <i>Tocar para voltear</i></span>'}</button>
+ <div class="row">${sayBtn(w)}</div>
+ ${S.flip?'<div class="row"><button class="btn ghost" data-act="no">À revoir</button><button class="btn" data-act="yes">Je sais</button></div>':''}`;
+}
+function dQcm(w){
+ const toFr=(S.dirs||(S.dirs=S.q.map(()=>Math.random()<.5)))[S.i];
+ if(!S.opts){const same=shuf(W.filter(x=>x.id!==w.id&&x.c===w.c&&x.fr!==w.fr&&x.es!==w.es));const other=shuf(W.filter(x=>x.id!==w.id&&x.es!==w.es&&x.fr!==w.fr));S.opts=shuf([w,...[...same,...other].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).slice(0,3)])}
+ const prompt=toFr?w.es:w.fr;
+ stage.innerHTML=head(S.i,S.q.length)+`<p class="q">${esc(prompt)}${toFr?'':' '+sayBtn(w)}</p>
+ <div class="opts">${S.opts.map(o=>`<button class="opt${S.ans&&o.id===w.id?' ok':''}" data-o="${o.id}" ${S.ans?'disabled':''}>${esc(toFr?o.fr:o.es)}</button>`).join('')}</div>`+fb(w);
+}
+function fb(w,extra){
+ if(!S.ans)return '';
+ return `<p class="fb ${S.res?'good':'bad'}">${S.res?'<b>Bien.</b>':'<b>La bonne réponse :</b>'} ${esc(w.fr)} = <span>${esc(w.es)}</span>${extra||''}${w.nt?`<br><span class="es">${esc(w.nt)}</span>`:''}</p><div class="row">${sayBtn(w)}<button class="btn" data-act="next">Continuer</button></div>`;
+}
+const strip=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[’]/g,"'");
+const clean=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/\(.*?\)/g,'').replace(/[?¿!¡.,]/g,'').replace(/\s+/g,' ').trim();
+const noArt=s=>s.replace(/^(un|une|le|la|les|des) /,'').replace(/^l'\s*/,'');
+function variants(fr){const v=fr.split(' / ').map(clean);return [...new Set([clean(fr),...v,...v.map(noArt)])]}
+function dEcrire(w){
+ stage.innerHTML=head(S.i,S.q.length)+`<p class="q">${esc(w.es)}</p><p class="qs">${CAT[w.c]||'Expression'}</p>
+ <form id="fw"><input class="w" id="inp" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ta réponse en français" ${S.ans?'disabled':''} value="${esc(S.typed||'')}">
+ ${S.ans?'':`<div class="row" style="margin-top:12px"><button type="button" class="btn ghost" data-act="hint">Indice</button><button class="btn">Vérifier</button></div>`}</form>
+ ${S.hint&&!S.ans?`<p class="fb info">Le mot commence par : <b>${esc(noArt(w.fr.split(' / ')[0]).slice(0,2))}…</b></p>`:''}`+fb(w,S.acc?`<br>Attention à l'orthographe : <b>${esc(w.fr)}</b>`:'');
+ if(!S.ans){const i=$('inp');i.focus();$('fw').onsubmit=e=>{e.preventDefault();const t=i.value.trim();if(!t)return;S.typed=t;
+  const v=variants(w.fr),c=clean(t);const exact=v.includes(c)||v.includes(noArt(c));const loose=v.map(strip).includes(strip(c))||v.map(strip).includes(strip(noArt(c)));
+  S.res=exact||loose;S.acc=!exact&&loose;answer(w)}}
+}
+function dGenre(w){
+ const bare=w.fr.replace(/^(un|une|le|la) /,'');const pair=w.a==='m'||w.a==='f'?['un','une']:['le','la'];const right=w.a==='m'||w.a==='lm'?pair[0]:pair[1];
+ stage.innerHTML=head(S.i,S.q.length)+`<p class="q">… ${esc(bare)}</p><p class="qs">${esc(w.es)}</p>
+ <div class="opts">${pair.map(p=>`<button class="opt${S.ans&&p===right?' ok':''}" data-g="${p}" data-r="${right}" ${S.ans?'disabled':''}>${p}</button>`).join('')}</div>`+fb(w);
+}
+function dClasser(w){
+ stage.innerHTML=head(S.i,S.q.length)+`<p class="q">${esc(w.fr)} ${sayBtn(w)}</p><p class="qs">${esc(w.es)}</p>
+ <div class="opts">${Object.entries(CAT).map(([k,t])=>`<button class="opt${S.ans&&k===w.c?' ok':''}" data-c="${k}" ${S.ans?'disabled':''}>${t}</button>`).join('')}</div>`+fb(w,`<br>C'est : <b>${CAT[w.c].toLowerCase()}</b>`);
+}
+function dAssoc(){
+ const per=6,start=S.page*per,grp=S.q.slice(start,start+per);
+ if(!grp.length)return endRound();
+ if(!S.cols){S.cols=[shuf(grp),shuf(grp)];S.sel=null;S.m=new Set();S.err=new Set()}
+ const pages=Math.ceil(S.q.length/per);
+ stage.innerHTML=head(S.page,pages)+`<div class="cols"><div>${S.cols[0].map(w=>`<button class="opt${S.m.has(w.id)?' done':''}${S.sel&&S.sel.s==='fr'&&S.sel.id===w.id?' sel':''}" data-a="fr" data-id="${w.id}" ${S.m.has(w.id)?'disabled':''}>${esc(w.fr)}</button>`).join('')}</div>
+ <div>${S.cols[1].map(w=>`<button class="opt${S.m.has(w.id)?' done':''}${S.sel&&S.sel.s==='es'&&S.sel.id===w.id?' sel':''}" data-a="es" data-id="${w.id}" ${S.m.has(w.id)?'disabled':''}>${esc(w.es)}</button>`).join('')}</div></div>`+
+ (S.m.size===grp.length?`<p class="fb good"><b>Bien.</b> Toutes les paires sont trouvées.</p><div class="row"><button class="btn" data-act="page">Continuer</button></div>`:'');
+}
+function answer(w){S.ans=true;if(S.res){S.ok++;hit(w.id)}else{S.bad.push(w);miss(w.id)}draw()}
+stage.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.say){e.stopPropagation();say(W[+b.dataset.say].fr);return}
+ const act=b.dataset.act;
+ if(act==='again')return start();
+ if(act==='rev'){set='rev';return start()}
+ if(act==='next'){S.opts=null;S.typed='';S.hint=false;S.acc=false;return next()}
+ if(act==='hint'){S.typed=$('inp').value;S.hint=true;return draw()}
+ if(mode==='fiches'){
+  if(act==='dir'){S.dir=S.dir==='fr'?'es':'fr';S.flip=false;return draw()}
+  if(act==='flip'){S.flip=!S.flip;if(S.flip&&S.dir==='es')say(S.q[0].fr);return draw()}
+  const w=S.q[0];
+  if(act==='yes'){if(!w.seen)S.ok++;hit(w.id);S.q.shift()}
+  if(act==='no'){w.seen=true;S.bad.push(w);miss(w.id);S.q.push(S.q.shift())}
+  S.flip=false;return draw();
+ }
+ if(S.ans)return;
+ const w=S.q[S.i];
+ if(b.dataset.o!==undefined){S.res=+b.dataset.o===w.id;return answer(w)}
+ if(b.dataset.g){S.res=b.dataset.g===b.dataset.r;return answer(w)}
+ if(b.dataset.c){S.res=b.dataset.c===w.c;return answer(w)}
+ if(mode==='assoc'){
+  if(act==='page'){S.ok+=[...S.m].filter(id=>!S.err.has(id)).length;S.page++;S.cols=null;return draw()}
+  const id=+b.dataset.id,s=b.dataset.a;
+  if(!S.sel||S.sel.s===s){S.sel={s,id};if(s==='fr')say(W[id].fr);return draw()}
+  if(S.sel.id===id){S.m.add(id);hit(id);S.sel=null;return draw()}
+  const wrong=W[S.sel.id];S.err.add(wrong.id);S.bad.push(wrong);miss(wrong.id);S.sel=null;b.classList.add('shake');setTimeout(draw,320);
+ }
+});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;start()});
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set=b.dataset.s;start()});
+start();
+}
+</script>
+</body>
+</html>
